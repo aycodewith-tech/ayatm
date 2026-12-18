@@ -1,0 +1,295 @@
+{
+  "mt5": {
+    "mode": "auto",
+    "login": "5856944",
+    "password": "Fucking1@",
+    "server": "Deriv-Demo",
+    "terminal_path": "",
+    "mcp_command": "",
+    "connected": true
+  },
+  "llm": {
+    "enabled": true,
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "api_key": "sk-aa92f8d5dacb4d9f80dcaff44566475e",
+    "base_url": "https://api.deepseek.com/v1",
+    "temperature": 0.2,
+    "max_tokens": 900,
+    "timeout": 60,
+    "providers": {
+      "deepseek": {
+        "api_key": "sk-aa92f8d5dacb4d9f80dcaff44566475e",
+        "model": "deepseek-flash",
+        "base_url": "https://api.deepseek.com/v1"
+      }
+    }
+  },
+  "market": {
+    "watchlist": [
+      "Volatility 75 Index",
+      "Volatility 100 (1s) Index",
+      "Volatility 25 Index",
+      "Volatility 10 Index",
+      "Volatility 100 Index",
+      "Volatility 15 (1s) Index",
+      "Volatility 15 Index",
+      "Volatility 150 (1s) Index",
+      "Volatility 10 (1s) Index",
+      "Volatility 30 (1s) Index",
+      "Volatility 250 (1s) Index",
+      "Volatility 30 Index",
+      "Volatility 5 (1s) Index",
+      "Volatility 5 Index",
+      "Volatility 50 (1s) Index",
+      "Volatility 50 Index",
+      "Volatility 75 (1s) Index",
+      "Volatility 90 (1s) Index",
+      "Volatility 90 Index",
+      "Volatility Boom 400 Index",
+      "Volatility Boom 550 Index",
+      "Volatility Boom 750 Index",
+      "Volatility Control Gold Index",
+      "Volatility Crash 400 Index",
+      "Volatility Crash 550 Index",
+      "Volatility Crash 750 Index"
+    ],
+    "presets": {
+      "Deriv synthetics (core)": [
+        "Volatility 75 Index",
+        "Volatility 100 (1s) Index",
+        "Volatility 25 Index",
+        "Volatility 10 Index",
+        "Volatility 50 Index",
+        "Boom 1000 Index",
+        "Crash 500 Index",
+        "Step Index"
+      ],
+      "Forex majors": [
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "AUDUSD",
+        "USDCAD",
+        "USDCHF",
+        "NZDUSD"
+      ],
+      "Metals & crypto": [
+        "XAUUSD",
+        "XAGUSD",
+        "BTCUSD",
+        "ETHUSD"
+      ]
+    },
+    "max_scan_symbols": 24,
+    "htf": "M15",
+    "ltf": "M1",
+    "candles_htf": 300,
+    "candles_ltf": 180,
+    "min_confidence": 62,
+    "max_spread_atr": 0.35,
+    "min_atr_pct": 0.02,
+    "sessions": [
+      "any"
+    ],
+    "asset_classes": [
+      "any"
+    ]
+  },
+  "risk": {
+    "risk_per_trade_pct": 3,
+    "max_daily_loss_pct": 100,
+    "max_drawdown_pct": 100,
+    "max_open_trades": 3,
+    "max_positions_per_symbol": 1,
+    "min_rr": 1.2,
+    "breakeven_at_r": 1,
+    "partial_tp_pct": 0,
+    "max_spread_multiple": 0.45,
+    "margin_buffer_pct": 25.0,
+    "leverage_cap": 0
+  },
+  "strategy": {
+    "engine": "auto",
+    "active": [],
+    "custom_text": "Only trade VOLATILITY INDEX pairs:\n\nstep 1; starting from a 24 hours PD arrays on the 24hrs timeframe.\n\nstep 2; then go to the 4hrs timeframe PD arrays to confirm from the 24hrs POI, theen wwait for market to react on the 4hrs PD arrays\n\nstep 3; then go to the 1hrs timeframe from the 4hrs POI and look at the market structure and wait for the inducement to be taken out either by sweep, breaker block or order block..\n\nstep 4; then go to the 15mins timeframe from the 1hrs POI and wait for a FVG retest to the direction of the 24hrs bias from the pd arrays we started from.",
+    "custom_rules": {
+      "engines": [
+        "breakout_retest",
+        "liquidity_sweep",
+        "orderblock_fvg"
+      ],
+      "entry_tf": "M15",
+      "confirm_tf": "H1",
+      "trend_follow_only": true,
+      "asset_classes": [
+        "rangebreak",
+        "volatility"
+      ]
+    },
+    "interpretation": "",
+    "entry_tf": "M1",
+    "confirm_tf": "M15",
+    "symbols": [],
+    "playbook": {
+      "name": "H1 engulfing \u2192 M1 MSS",
+      "direction": "BOTH",
+      "entry_tf": "M1",
+      "step_expiry_bars": 12,
+      "sequence_timeout_min": 240,
+      "invalidate_break": true,
+      "sl": {
+        "mode": "atr",
+        "value": 1.5
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "name": "H1 engulfing ",
+          "tf": "H1",
+          "condition": "engulfing_bull",
+          "params": {
+            "ema": 0
+          },
+          "max_bars": 0,
+          "note": "Bias: buyers took control on the higher timeframe.",
+          "enabled": true
+        },
+        {
+          "id": "s2",
+          "name": "5m FVG forms after the H1 close",
+          "tf": "M5",
+          "condition": "fvg_bull_formed",
+          "params": {
+            "min_atr": 0.15,
+            "within": 1
+          },
+          "max_bars": 8,
+          "note": "Displacement leaves an imbalance behind.",
+          "enabled": true
+        },
+        {
+          "id": "s3",
+          "name": "Custom condition",
+          "tf": "M1",
+          "condition": "custom",
+          "params": {
+            "expr": "Entry on the 1m Market Structure shift"
+          },
+          "max_bars": 0,
+          "note": "Entry on the retest, stop under the gap.",
+          "enabled": true
+        }
+      ]
+    },
+    "risk": {
+      "risk_per_trade_pct": 5,
+      "max_daily_loss_pct": 200,
+      "max_drawdown_pct": 600,
+      "max_open_trades": 1,
+      "max_positions_per_symbol": 1,
+      "min_rr": 2,
+      "max_trades_per_day": 3,
+      "max_trades_per_hour": 1,
+      "cooldown_minutes": 30,
+      "max_spread_multiple": 0.45,
+      "breakeven_at_r": 1
+    }
+  },
+  "agent_mode": {
+    "persona": "scalper",
+    "interview_done": false,
+    "answers": {},
+    "candidates": [],
+    "curated_at": 0,
+    "selected_id": "",
+    "selected": {},
+    "symbols": [],
+    "risk": {
+      "risk_per_trade_pct": 0.5,
+      "max_daily_loss_pct": 2.5,
+      "max_drawdown_pct": 7.0,
+      "max_open_trades": 1,
+      "max_positions_per_symbol": 1,
+      "min_rr": 1.6,
+      "max_trades_per_day": 5,
+      "max_trades_per_hour": 2,
+      "cooldown_minutes": 15,
+      "max_spread_multiple": 0.45,
+      "breakeven_at_r": 1.0
+    }
+  },
+  "grind": {
+    "enabled": true,
+    "profit_target_usd": 50000,
+    "profit_target_pct": 0,
+    "aggression": 10,
+    "risk_per_trade_pct": 10,
+    "max_trades_per_minute": 1,
+    "max_trades_per_hour": 60,
+    "max_trades_per_day": 200,
+    "max_concurrent": 3,
+    "compound": true,
+    "trail_to_breakeven": true,
+    "time_stop_minutes": 45,
+    "target_rr": 3,
+    "stop_on_target": true,
+    "daily_loss_limit_pct": 50,
+    "strategy_id": "grind_volatility_surge",
+    "backtests": {},
+    "min_backtest_trades": 8,
+    "min_backtest_pf": 1.05,
+    "require_backtest": false,
+    "symbols": []
+  },
+  "agent_o": {
+    "persona": "scalper",
+    "enabled": false,
+    "auto_execute": true,
+    "brain": "llm",
+    "mind": "fast",
+    "model": "deepseek-flash",
+    "temperature": 0.3,
+    "max_tokens": 1300,
+    "min_conviction": 62,
+    "risk_per_trade_pct": 5,
+    "max_open": 10,
+    "max_trades_per_day": 2000,
+    "max_trades_per_hour": 6,
+    "max_llm_calls_per_min": 10,
+    "scan_interval": 5,
+    "manage_interval": 6,
+    "review_open_positions": true,
+    "close_on_invalidation": true,
+    "paper": false,
+    "use_watchlist": true,
+    "symbols": [],
+    "persona_overrides": {},
+    "mandate": "only trade Volatility indicies.\nstep 1; starting from a 24 hours PD arrays on the 24hrs timeframe.\n\nstep 2; then go to the 4hrs timeframe PD arrays to confirm from the 24hrs POI, theen wwait for market to react on the 4hrs PD arrays\n\nstep 3; then go to the 1hrs timeframe from the 4hrs POI and look at the market structure and wait for the inducement to be taken out either by sweep, breaker block or order block..\n\nstep 4; then go to the 15mins timeframe from the 1hrs POI and wait for a FVG retest to the direction of the 24hrs bias from the pd arrays we started from.\n\nsteep 4; then go to the 2mins timeframe from the 15mins  POI FVG and wait for the 3mins break of structure or change in character and take the trade from the break on the 2mins and set the stoploss at the 2mins low",
+    "last_thought": "",
+    "last_decision_at": 0
+  },
+  "tokens": {
+    "profile": "medium",
+    "daily_token_budget": 12000000,
+    "daily_usd_budget": 5.0,
+    "monthly_usd_budget": 120.0,
+    "warn_pct": 80,
+    "on_limit": "quant",
+    "custom": {},
+    "prices": {},
+    "last_profile_change": 0
+  },
+  "engine": {
+    "mode": "idle",
+    "paper": false,
+    "scan_interval": 12,
+    "manage_interval": 5,
+    "auto_execute": true,
+    "max_signals_per_scan": 10
+  },
+  "ui": {
+    "port": 8770,
+    "open_browser": true
+  }
+}

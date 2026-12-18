@@ -1,0 +1,9 @@
+{"event": "playbook_saved", "steps": 3, "name": "H1 engulfing \u2192 M15 FVG retest", "ts": 1797605307.5549812, "time": "2026-12-18 15:48:27"}
+{"event": "playbook_saved", "steps": 3, "name": "H1 engulfing \u2192 M15 FVG retest", "ts": 1797606514.449271, "time": "2026-12-18 16:08:34"}
+{"event": "playbook_saved", "steps": 3, "name": "H1 engulfing \u2192 M15 FVG retest", "ts": 1797606604.945695, "time": "2026-12-18 16:10:04"}
+{"event": "engine_start", "ts": 1797606630.408223, "time": "2026-12-18 16:10:30"}
+{"event": "step_passed", "symbol": "Volatility Boom 400 Index", "playbook": "strategy", "step": 1, "steps_total": 3, "tf": "H1", "step_name": "H1 engulfing ", "detail": "bullish engulfing", "ts": 1797606645.250144, "mode": "strategy", "time": "2026-12-18 16:10:45"}
+{"event": "step_passed", "symbol": "Volatility 10 Index", "playbook": "strategy", "step": 1, "steps_total": 3, "tf": "H1", "step_name": "H1 engulfing ", "detail": "bullish engulfing", "ts": 1797606660.750526, "mode": "strategy", "time": "2026-12-18 16:11:00"}
+{"event": "playbook_saved", "steps": 3, "name": "H1 engulfing \u2192 M1 MSS", "ts": 1797606742.905504, "time": "2026-12-18 16:12:22"}
+{"event": "playbook_saved", "steps": 3, "name": "H1 engulfing \u2192 M1 MSS", "ts": 1797606750.56652, "time": "2026-12-18 16:12:30"}
+{"event": "engine_start", "ts": 1797606751.9057422, "time": "2026-12-18 16:12:31"}

@@ -1,0 +1,3776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYT ATM 2.0 — Operator's Manual</title>
+<meta name="description" content="AYT ATM 2.0 — how the AI trading desk really works and how to run it profitably.">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#0f1520; --panel:#121a26; --panel2:#0d131d;
+  --line:#1e2a3a; --line2:#26374d;
+  --txt:#dbe6f3; --dim:#8ea3bd; --faint:#5f748d;
+  --acc:#4aa8ff; --acc2:#22d3a6; --warn:#ffb020; --bad:#ff5d6c; --good:#25d07a;
+  --code:#0a1017;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:15.5px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+/* ---------- sidebar ---------- */
+.side{width:330px;flex:0 0 330px;background:linear-gradient(180deg,var(--bg2),var(--bg));
+  border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 40px}
+.side h1{font-size:15px;margin:0 0 2px;letter-spacing:.3px}
+.side .sub{color:var(--faint);font-size:11.5px;margin-bottom:12px}
+.side input{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--txt);font-size:13px;outline:none;margin-bottom:10px}
+.side input:focus{border-color:var(--acc)}
+.toc ul{list-style:none;margin:0;padding-left:12px}
+.toc > ul{padding-left:0}
+.toc li{margin:1px 0}
+.toc a{display:block;padding:3px 6px;border-radius:6px;color:var(--dim);font-size:12.6px;line-height:1.35}
+.toc a:hover{background:var(--panel);color:var(--txt);text-decoration:none}
+.toc > ul > li > a{color:var(--txt);font-weight:650;font-size:13.2px;margin-top:8px}
+.toc ul ul ul a{font-size:12.2px;color:var(--faint)}
+.toc a.active{background:#16283c;color:var(--acc)}
+.side .tools{display:flex;gap:8px;margin-top:14px}
+.side .tools button{flex:1;padding:7px 8px;font-size:12px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--dim);cursor:pointer}
+.side .tools button:hover{color:var(--txt);border-color:var(--acc)}
+/* ---------- content ---------- */
+.main{flex:1;min-width:0;padding:34px 46px 120px;max-width:1180px}
+.hero{border:1px solid var(--line);background:linear-gradient(135deg,#101a27,#0c121b);
+  border-radius:16px;padding:22px 24px;margin-bottom:26px}
+.hero .tag{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--acc2);border:1px solid #1c4a41;background:#0d201c;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.hero .meta{color:var(--faint);font-size:12.5px}
+h1{font-size:30px;line-height:1.2;margin:44px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  letter-spacing:-.3px}
+h1:first-of-type{margin-top:8px}
+h2{font-size:22px;margin:34px 0 10px;letter-spacing:-.2px;color:#eaf2fb}
+h3{font-size:17.5px;margin:26px 0 8px;color:#d7e6f7}
+h4{font-size:15px;margin:20px 0 6px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px;padding:0}
+li{margin:4px 0}
+strong{color:#f2f7fd}
+em{color:#c9d8ea}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--acc);
+  background:#0e1a26;border-radius:0 10px 10px 0;color:#c8d8ea}
+blockquote p{margin:6px 0}
+code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+  background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#a8d5ff}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  overflow-x:auto;margin:14px 0}
+pre code{background:none;border:0;padding:0;color:#cfe3f7;font-size:12.8px;line-height:1.55}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.4px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#131e2c;color:#cfe0f2;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#0d141d}
+td.num,th.num{text-align:right}
+.top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line2);color:var(--dim);cursor:pointer;font-size:16px}
+.top:hover{color:var(--acc);border-color:var(--acc)}
+.foot{color:var(--faint);font-size:12px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:1000px){
+  .side{display:none} .main{padding:22px 18px 80px}
+}
+@media print{
+  .side,.top{display:none} body{background:#fff;color:#000}
+  .main{max-width:none;padding:0}
+  h1,h2,h3{color:#000} th{background:#eee;color:#000} tr:nth-child(even) td{background:#fafafa}
+  pre,code{background:#f5f5f5;color:#000} a{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <h1>AYT ATM 2.0</h1>
+    <div class="sub">Operator's Manual · AI Trading Desk · MetaTrader 5</div>
+    <input id="tocfilter" placeholder="Filter the contents…" autocomplete="off">
+    <nav class="toc"><div class="toc">
+<ul>
+<li><a href="#ayt-atm-20-the-complete-operators-manual">AYT ATM 2.0 — The Complete Operator's Manual</a></li>
+<li><a href="#part-0-read-this-first">Part 0 — Read this first</a><ul>
+<li><a href="#01-the-60-second-version">0.1 The 60-second version</a></li>
+<li><a href="#02-the-honesty-clause-what-no-software-can-do">0.2 The honesty clause (what no software can do)</a></li>
+<li><a href="#03-the-mental-model-you-are-the-fund-manager-agent-o-is-the-trader">0.3 The mental model: you are the fund manager, Agent O is the trader</a></li>
+</ul>
+</li>
+<li><a href="#part-1-how-ayt-atm-really-works">Part 1 — How AYT ATM really works</a><ul>
+<li><a href="#11-the-architecture-layer-by-layer">1.1 The architecture, layer by layer</a></li>
+<li><a href="#12-what-a-chart-read-actually-contains">1.2 What a "chart read" actually contains</a></li>
+<li><a href="#13-the-broker-spec-engine-why-synthetics-work-now">1.3 The broker-spec engine — why synthetics work now</a></li>
+<li><a href="#14-the-two-brains-llm-and-quant-ensemble">1.4 The two brains: LLM and quant ensemble</a></li>
+<li><a href="#15-the-decision-contract-what-the-ai-must-return">1.5 The decision contract (what the AI must return)</a></li>
+<li><a href="#16-the-house-rules-ten-ways-the-ai-gets-told-no">1.6 The house rules — ten ways the AI gets told "no"</a></li>
+<li><a href="#17-execution-placing-verifying-repairing-closing">1.7 Execution: placing, verifying, repairing, closing</a></li>
+<li><a href="#18-position-management-break-even-trail-time-stop-ai-review">1.8 Position management: break-even, trail, time stop, AI review</a></li>
+<li><a href="#19-the-risk-governor">1.9 The risk governor</a></li>
+<li><a href="#110-where-everything-is-written-the-evidence-trail">1.10 Where everything is written (the evidence trail)</a></li>
+</ul>
+</li>
+<li><a href="#part-2-install-run-connect">Part 2 — Install, run, connect</a><ul>
+<li><a href="#21-launching">2.1 Launching</a></li>
+<li><a href="#22-connecting-to-metatrader-5">2.2 Connecting to MetaTrader 5</a></li>
+<li><a href="#23-prove-you-are-on-demo-before-you-arm-anything">2.3 Prove you are on DEMO before you arm anything</a></li>
+<li><a href="#24-only-one-instance-at-a-time">2.4 Only one instance at a time</a></li>
+<li><a href="#25-wiring-the-llm">2.5 Wiring the LLM</a></li>
+</ul>
+</li>
+<li><a href="#part-3-the-watchlist-every-asset-your-broker-lists">Part 3 — The watchlist: every asset your broker lists</a><ul>
+<li><a href="#31-using-the-broker-browser">3.1 Using the broker browser</a></li>
+<li><a href="#32-reading-a-contract-spec-row">3.2 Reading a contract-spec row</a></li>
+<li><a href="#33-your-730-symbols-class-by-class">3.3 Your 730 symbols, class by class</a></li>
+<li><a href="#34-which-synthetics-actually-suit-an-ai-trader">3.4 Which synthetics actually suit an AI trader</a></li>
+<li><a href="#35-watchlist-recipes">3.5 Watchlist recipes</a></li>
+</ul>
+</li>
+<li><a href="#part-4-agent-o-the-ai-trader">Part 4 — Agent O, the AI trader</a><ul>
+<li><a href="#41-what-agent-o-is-and-why-it-is-not-a-bot">4.1 What Agent O is (and why it is not a bot)</a></li>
+<li><a href="#42-the-four-personas-field-by-field">4.2 The four personas, field by field</a></li>
+<li><a href="#43-when-to-use-which-persona">4.3 When to use which persona</a></li>
+<li><a href="#44-every-agent-o-setting-explained">4.4 Every Agent O setting explained</a></li>
+<li><a href="#45-writing-a-mandate-the-model-can-actually-execute">4.5 Writing a mandate the model can actually execute</a><ul>
+<li><a href="#your-current-mandate-and-the-mismatch">Your current mandate — and the mismatch</a></li>
+<li><a href="#how-to-make-it-executable">How to make it executable</a></li>
+</ul>
+</li>
+<li><a href="#46-reading-the-ai-decision-diary">4.6 Reading the AI decision diary</a></li>
+<li><a href="#47-the-open-positions-panel-and-ai-position-review">4.7 The open positions panel and AI position review</a></li>
+<li><a href="#48-fast-vs-deep-mind-model-choice-temperature-cost">4.8 Fast vs deep mind, model choice, temperature, cost</a></li>
+<li><a href="#49-paper-vs-live">4.9 Paper vs live</a></li>
+<li><a href="#410-the-operating-routine">4.10 The operating routine</a></li>
+</ul>
+</li>
+<li><a href="#part-5-strategy-mode-make-the-desk-trade-your-playbook">Part 5 — Strategy Mode: make the desk trade your playbook</a><ul>
+<li><a href="#51-from-plain-english-to-machine-rules">5.1 From plain English to machine rules</a></li>
+<li><a href="#52-how-the-rules-gate-every-signal">5.2 How the rules gate every signal</a></li>
+<li><a href="#53-the-strategy-mandate-pipeline">5.3 The strategy → mandate pipeline</a></li>
+<li><a href="#54-a-template-that-survives-contact-with-the-market">5.4 A template that survives contact with the market</a></li>
+</ul>
+</li>
+<li><a href="#part-6-the-other-modes">Part 6 — The other modes</a><ul>
+<li><a href="#61-auto-mode">6.1 Auto Mode</a></li>
+<li><a href="#62-grind-mode">6.2 Grind Mode</a></li>
+<li><a href="#63-backtest-lab">6.3 Backtest Lab</a></li>
+<li><a href="#64-subagents-live-activity">6.4 Subagents &amp; Live Activity</a></li>
+</ul>
+</li>
+<li><a href="#part-7-risk-where-the-money-is-actually-made">Part 7 — Risk: where the money is actually made</a><ul>
+<li><a href="#71-the-sizing-formula-with-live-numbers">7.1 The sizing formula, with live numbers</a></li>
+<li><a href="#72-the-three-dials-that-decide-whether-you-survive">7.2 The three dials that decide whether you survive</a></li>
+<li><a href="#73-audit-of-your-current-settings-read-this-today">7.3 Audit of your current settings (read this today)</a></li>
+<li><a href="#74-recommended-setting-blocks">7.4 Recommended setting blocks</a><ul>
+<li><a href="#block-a-stage-1-learn-the-machine-paper">Block A — "Stage 1: learn the machine" (paper)</a></li>
+<li><a href="#block-b-stage-2-demo-forward-test-real-orders-small-risk">Block B — "Stage 2: demo forward test" (real orders, small risk)</a></li>
+<li><a href="#block-c-stage-3-small-live-money-only-after-94">Block C — "Stage 3: small live money" (only after §9.4)</a></li>
+</ul>
+</li>
+<li><a href="#75-the-mathematics-of-making-a-lot-of-money">7.5 The mathematics of "making a lot of money"</a></li>
+</ul>
+</li>
+<li><a href="#part-8-your-demo-account-honestly">Part 8 — Your demo account, honestly</a><ul>
+<li><a href="#81-what-the-account-says-right-now">8.1 What the account says right now</a></li>
+<li><a href="#82-real-money-vs-paper-in-your-own-data">8.2 Real money vs paper in your own data</a></li>
+<li><a href="#83-what-the-ai-did-well">8.3 What the AI did well</a></li>
+<li><a href="#84-three-defects-found-while-writing-this-guide">8.4 Three defects found while writing this guide</a></li>
+</ul>
+</li>
+<li><a href="#part-9-the-profitability-playbook">Part 9 — The profitability playbook</a><ul>
+<li><a href="#91-stage-0-backtest-the-geometry-week-1">9.1 Stage 0 — Backtest the geometry (week 1)</a></li>
+<li><a href="#92-stage-1-paper-forward-test-weeks-12">9.2 Stage 1 — Paper forward test (weeks 1–2)</a></li>
+<li><a href="#93-stage-2-demo-real-fills-30-trades-per-persona-weeks-25">9.3 Stage 2 — Demo, real fills, 30 trades per persona (weeks 2–5)</a></li>
+<li><a href="#94-stage-3-small-live">9.4 Stage 3 — Small live</a></li>
+<li><a href="#95-the-scaling-ladder">9.5 The scaling ladder</a></li>
+<li><a href="#96-the-drawdown-protocol">9.6 The drawdown protocol</a></li>
+<li><a href="#97-the-pre-session-checklist">9.7 The pre-session checklist</a></li>
+<li><a href="#98-what-profitable-will-look-like-in-the-numbers">9.8 What "profitable" will look like in the numbers</a></li>
+</ul>
+</li>
+<li><a href="#part-10-automation-api-reference">Part 10 — Automation &amp; API reference</a></li>
+<li><a href="#part-11-tests-verification">Part 11 — Tests &amp; verification</a></li>
+<li><a href="#part-12-troubleshooting">Part 12 — Troubleshooting</a></li>
+<li><a href="#part-13-glossary">Part 13 — Glossary</a></li>
+<li><a href="#appendix-a-settingsjson-reference">Appendix A — settings.json reference</a></li>
+<li><a href="#appendix-b-file-map">Appendix B — File map</a></li>
+<li><a href="#appendix-c-copy-paste-recipes">Appendix C — Copy-paste recipes</a></li>
+<li><a href="#appendix-d-hard-limits-of-this-system">Appendix D — Hard limits of this system</a></li>
+</ul>
+</div>
+</nav>
+    <div class="tools">
+      <button onclick="window.print()">Print / PDF</button>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="hero">
+      <div class="tag">AYT ATM 2.0 · Operator's Manual</div>
+      <div class="meta">How the machine really works — and how to run it like a professional desk.
+      Built from the live source code and the live Deriv-Demo account (login 5856944) on 18 December 2026.
+      Companion file: <code>docs/TUTORIAL.md</code>.</div>
+    </div>
+    <h1 id="ayt-atm-20-the-complete-operators-manual">AYT ATM 2.0 — The Complete Operator's Manual</h1>
+<p><strong>How the machine really works, and how to run it like a professional desk.</strong></p>
+<blockquote>
+<p>Written for the build installed in <code>/Users/aacellular/Downloads/AYT ATM</code>
+(version 2.0.0, macOS, MetaTrader 5 via Wine + the <code>metatrader-mcp-server</code> bridge,
+Deriv account <code>5856944</code> on <strong>Deriv-Demo</strong>, LLM provider: <strong>DeepSeek</strong>).
+Every number, setting name, rule and file path in this guide was read from the
+actual source code and from your live account on 18 Dec 2026.</p>
+</blockquote>
+<hr />
+<h1 id="part-0-read-this-first">Part 0 — Read this first</h1>
+<h2 id="01-the-60-second-version">0.1 The 60-second version</h2>
+<p>AYT ATM is a <strong>trading desk</strong> that runs on your Mac, talks to your MetaTrader 5
+terminal, and does four things:</p>
+<ol>
+<li><strong>Sees the market</strong> — pulls candles for any symbol your broker lists, on three
+   timeframes, and computes ~40 indicators plus market structure (swings, BOS,
+   CHoCH, support/resistance, fair-value gaps, order blocks, liquidity sweeps,
+   candle patterns, RSI divergence).</li>
+<li><strong>Thinks</strong> — hands that reading to a large language model (DeepSeek in your
+   install) with a persona ("Scalper", "Intraday", "Day Trader", "Swing Trader")
+   and a strict JSON contract; the model must answer BUY / SELL / WAIT with an
+   entry, a stop, a target, a thesis and an invalidation.</li>
+<li><strong>Checks the answer like a risk desk</strong> — ten hard house rules the AI cannot
+   bypass; then sizes the position <strong>from the broker's own contract
+   specification</strong> and sends the order.</li>
+<li><strong>Manages the position</strong> — break-even, ATR trailing, time stop, and an AI
+   re-read of the chart (<code>HOLD</code> / <code>TIGHTEN</code> / <code>CLOSE</code>), plus a risk governor
+   that cuts size after losses.</li>
+</ol>
+<p>There are <strong>four AIs in one app</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Who decides</th>
+<th>What it is good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>🧠 Agent O</strong></td>
+<td>one LLM, per-symbol, per-persona</td>
+<td>discretionary AI trading — the flagship</td>
+</tr>
+<tr>
+<td><strong>🎯 Strategy Mode</strong></td>
+<td>your text → parsed rules → 6 mechanical engines</td>
+<td>forcing the desk to trade <em>your</em> playbook</td>
+</tr>
+<tr>
+<td><strong>⚡ Auto Mode</strong></td>
+<td>Researcher → Analyst → Risk Manager → Supervisor</td>
+<td>scanning a whole watchlist mechanically</td>
+</tr>
+<tr>
+<td><strong>🔥 Grind Mode</strong></td>
+<td>same pipeline with profit-target compounding</td>
+<td>aggressive session grinding (dangerous)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="02-the-honesty-clause-what-no-software-can-do">0.2 The honesty clause (what no software can do)</h2>
+<p>Read this paragraph twice, because it decides whether you make money with this
+tool or lose money faster than you would by hand.</p>
+<p><strong>AYT ATM cannot guarantee profit, and neither can any other software.</strong> What it
+<em>can</em> do — and what it does well — is:</p>
+<ul>
+<li>remove the mistakes that kill retail traders: wrong lot size, no stop, moved
+  stops, revenge trades, over-leverage, trading 20 symbols at once, refusing to
+  cut a dead trade;</li>
+<li>give an AI a <strong>structured, auditable</strong> look at the chart on three timeframes,
+  with the broker's real constraints in front of it;</li>
+<li>keep a complete diary so <strong>you</strong> can tell the difference between "the AI got
+  unlucky" and "the strategy has no edge".</li>
+</ul>
+<p>Trading is a <strong>probabilistic</strong> business. An edge of +0.20R per trade is a good
+professional edge, and it still means you lose 40–45 % of your trades. "Make a
+lot of money" is the <em>result</em> of (a) a real edge, (b) position sizing that
+survives losing streaks, and (c) time. The app gives you (b) and (c) for free.
+(a) is what you and the AI have to find — and Part 9 tells you exactly how to
+test whether you've found it.</p>
+<h2 id="03-the-mental-model-you-are-the-fund-manager-agent-o-is-the-trader">0.3 The mental model: you are the fund manager, Agent O is the trader</h2>
+<p>A professional prop desk has three roles. If you play all three badly, you lose.
+Split them:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Who</th>
+<th>What you decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risk officer</strong></td>
+<td>you</td>
+<td>how much per trade, daily loss limit, which symbols, paper or live</td>
+</tr>
+<tr>
+<td><strong>Trader</strong></td>
+<td>Agent O (or Strategy Mode)</td>
+<td>direction, entry, stop, target, when to exit</td>
+</tr>
+<tr>
+<td><strong>Auditor</strong></td>
+<td>you, every day</td>
+<td>read the diary, the R-multiples, the equity curve</td>
+</tr>
+</tbody>
+</table>
+<p>The rules of the desk:</p>
+<ol>
+<li>You <strong>never</strong> take a trade yourself in the same account while the AI is
+   armed on that symbol — the AI will not know your manual position exists and
+   the risk numbers become lies.</li>
+<li>You <strong>never</strong> raise risk to recover a loss. The governor handles that; you
+   handle the daily loss limit.</li>
+<li>Every decision that matters is judged <strong>on the data in <code>data/</code></strong>, not on how
+   the last trade felt.</li>
+</ol>
+<hr />
+<h1 id="part-1-how-ayt-atm-really-works">Part 1 — How AYT ATM really works</h1>
+<h2 id="11-the-architecture-layer-by-layer">1.1 The architecture, layer by layer</h2>
+<pre><code>        YOU ──► browser ──► http://127.0.0.1:8770  (local only)
+                                   │
+                     ┌─────────────┴───────────────┐
+                     │  aytalgo/server.py          │  HTTP + SSE API, serves web/
+                     └─────────────┬───────────────┘
+                                   │
+          ┌────────────────────────┼─────────────────────────┐
+          ▼                        ▼                         ▼
+   aytalgo/engine.py        aytalgo/agento.py          aytalgo/backtest.py
+   auto · strategy · grind   AGENT O (own threads)      history replays
+          │                        │                         │
+   aytalgo/agents.py        (chart read → LLM → validate → size → execute)
+   Researcher/Analyst/
+   RiskManager/Supervisor
+          │                        │
+          └────────────┬───────────┘
+                       ▼
+              aytalgo/mt5link.py   (MCP stdio client)
+                       ▼
+        metatrader-mcp-server   ← runs inside the Wine bottle
+        (C:\aria-mcp\Python311\python.exe -m metatrader_mcp.cli
+          --login 5856944 --server Deriv-Demo)
+                       ▼
+        MetaTrader 5 terminal64.exe  ──►  Deriv-Demo
+</code></pre>
+<p>Supporting modules:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aytalgo/config.py</code></td>
+<td>settings (persisted, chmod 600 because it holds your password + API key), journal writer</td>
+</tr>
+<tr>
+<td><code>aytalgo/symbols.py</code></td>
+<td>the <strong>broker symbol catalogue</strong> (730 symbols with contract specs), watchlist manager, presets, spec sync</td>
+</tr>
+<tr>
+<td><code>aytalgo/indicators.py</code></td>
+<td>465 lines of pure-python indicators + structure detection</td>
+</tr>
+<tr>
+<td><code>aytalgo/strategies.py</code></td>
+<td>6 signal engines, the strategy-text parser, <code>_rules_gate()</code></td>
+</tr>
+<tr>
+<td><code>aytalgo/risk.py</code></td>
+<td>broker-spec position sizing, stop geometry, guard rails, daily tracker</td>
+</tr>
+<tr>
+<td><code>aytalgo/llm.py</code></td>
+<td>16-provider LLM router (OpenAI, Anthropic, Gemini, DeepSeek, Groq, OpenRouter, Qwen, Ollama, LM Studio, Mistral, xAI, Together, Perplexity, Fireworks, custom, none)</td>
+</tr>
+<tr>
+<td><code>aytalgo/store.py</code></td>
+<td>in-memory trade store + event bus (SSE to the browser)</td>
+</tr>
+<tr>
+<td><code>aytalgo/web/</code></td>
+<td>the dashboard (<code>index.html</code>, <code>app.js</code>, <code>watchlist.js</code>, <code>agent_o.js</code>, <code>styles.css</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Everything at runtime is <strong>pure Python standard library</strong> — no pip packages are
+needed to run the desk.</p>
+<h2 id="12-what-a-chart-read-actually-contains">1.2 What a "chart read" actually contains</h2>
+<p>Every Agent O decision starts with <code>AGENT_O.read_chart(symbol, persona)</code>. It
+pulls three timeframes (the persona decides which) through
+<code>FEED.candles(symbol, tf, n)</code>, and for each timeframe <code>indicators.snapshot()</code>
+computes:</p>
+<ul>
+<li>price, open/high/low/close, time</li>
+<li><strong>EMA</strong> 9 / 20 / 50 / 200 + bull/bear stack flags</li>
+<li><strong>RSI</strong> (14), overbought/oversold flags</li>
+<li><strong>ATR</strong> (14) and <code>atr_pct</code> (ATR as % of price)</li>
+<li><strong>ADX</strong> (14) with +DI / −DI</li>
+<li><strong>MACD</strong> 12/26/9 (line, signal, histogram)</li>
+<li><strong>Bollinger</strong> 20/2 (upper, mid, lower, width)</li>
+<li><strong>Stochastic</strong> 14/3 (k, d)</li>
+<li><strong>session VWAP</strong></li>
+<li><strong>market structure</strong>: swing highs/lows, HH/HL/LH/LL labels, BOS (break of
+  structure) and CHoCH (change of character)</li>
+<li><strong>support/resistance clusters</strong> with touch counts</li>
+<li><strong>fair-value gaps (FVG)</strong>, <strong>order blocks</strong>, <strong>liquidity sweeps</strong></li>
+<li><strong>candle patterns</strong> (engulfing, pin bar, marubozu, inside bar …)</li>
+<li><strong>RSI divergence</strong>, volume ratio, volatility regime, range position</li>
+</ul>
+<p>Then the brief (<code>build_prompt</code>) adds:</p>
+<ol>
+<li><strong>The symbol and its reality</strong> — class, digits, spread in price units and as
+   % of price and as a multiple of entry-TF ATR, min lot, lot step, max lot,
+   value per 1.0 price move per lot, <strong>broker minimum stop</strong></li>
+<li><strong>Account reality</strong> — equity, currency, leverage, free margin, session (UTC time)</li>
+<li><strong>The multi-timeframe read</strong> — one line per timeframe with trend stack, RSI,
+   ADX, ATR, MACD, Bollinger position, Stochastic, VWAP, range position</li>
+<li><strong>Structure &amp; levels</strong> — the entry-TF structure lines</li>
+<li><strong>The last 30 entry-TF candles</strong> as an OHLC table (so the model sees raw
+   price action, not just indicator summaries)</li>
+<li><strong>The quant desk view</strong> — what the 6 mechanical engines say (side, engines,
+   confidence, reasons) "for reference"</li>
+<li><strong>The trader's mandate</strong> — your Strategy Mode text / Agent O mandate</li>
+<li><strong>Its own last 6 trades on this persona with outcomes</strong> — so it can adapt</li>
+<li><strong>The task</strong> — "Decide {symbol} now as {persona}. Return ONLY the JSON object."</li>
+</ol>
+<p>This is why Agent O behaves differently from a chatbot: it never sees the
+symbol name in isolation — it sees the market, the account, the costs and its
+own recent mistakes in one structured brief.</p>
+<h2 id="13-the-broker-spec-engine-why-synthetics-work-now">1.3 The broker-spec engine — why synthetics work now</h2>
+<p>The old AYTalgo 1.0 sized every trade with
+<code>lots = risk / (sl_distance × 100 000)</code> rounded to 0.01. Deriv's synthetic
+indices break all three assumptions. Real examples from your catalogue:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Contract reality</th>
+<th>What naive sizing does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volatility 100 (1s) Index</strong></td>
+<td><code>vol_min</code> <strong>1.00</strong>, step 0.01</td>
+<td>asks for 0.01 lot</td>
+<td>broker: <em>Invalid volume</em></td>
+</tr>
+<tr>
+<td><strong>Step Index</strong></td>
+<td><strong>$10</strong> per 1.0 price unit per lot (<code>value_per_unit = 9.9995</code>), min stop 0.8</td>
+<td>assumes $1/pt</td>
+<td><strong>10× under/over sizing</strong></td>
+</tr>
+<tr>
+<td><strong>Volatility 75 Index</strong></td>
+<td>min stop <strong>107.7</strong> price units, spread 15.43</td>
+<td>ATR stop ≈ 45</td>
+<td>broker: <em>Invalid stops</em></td>
+</tr>
+<tr>
+<td><strong>Volatility 250 (1s) Index</strong></td>
+<td>price 0.26, 5 digits, min lot <strong>10</strong></td>
+<td>rounds volume to 2 dp</td>
+<td><em>Invalid volume</em></td>
+</tr>
+<tr>
+<td><strong>XAUUSD</strong></td>
+<td><code>value_per_unit</code> <strong>99.997</strong></td>
+<td>assumes 100 000 per lot</td>
+<td>1000× off</td>
+</tr>
+</tbody>
+</table>
+<p>AYT ATM reads the broker's own contract spec for every symbol
+(<code>data/broker_catalog.json</code>, produced from the live terminal by
+<code>tools/mt5_specs_dump.py</code>) and uses it <strong>everywhere</strong>:</p>
+<ul>
+<li><code>risk.size_by_spec()</code> — volume that really carries your risk budget, rounded
+  to the broker's lot step, clamped to min/max, checked against free margin
+  (with a 25 % buffer);</li>
+<li><code>risk.geometry_from_spec()</code> — the stop is widened to
+  <code>max(broker_min × 1.10, broker_min + 2×point) + spread</code> when the idea's stop
+  is tighter than the broker accepts;</li>
+<li><code>risk.min_stop_distance()</code> — the spread is added <strong>on the correct side</strong>
+  (broker measures the stop against the opposite side of the spread);</li>
+<li>a trade is <strong>refused with a plain-English reason</strong> when the broker's minimum
+  lot would risk more than the budget, instead of sending a doomed order.</li>
+</ul>
+<p><strong>Working example (Volatility 75 Index, live prices 18 Dec 2026):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>price</td>
+<td>42 114.60</td>
+<td>live</td>
+</tr>
+<tr>
+<td>ATR(M5)</td>
+<td>125.37 (0.298 % of price)</td>
+<td>live</td>
+</tr>
+<tr>
+<td>Intraday persona stop = 1.4 × ATR</td>
+<td><strong>175.52</strong> price units</td>
+<td>persona <code>sl_atr</code></td>
+</tr>
+<tr>
+<td>broker min stop (+spread)</td>
+<td>133.90</td>
+<td>catalogue</td>
+</tr>
+<tr>
+<td>spread / ATR</td>
+<td>0.12 (limit 0.28) → tradable</td>
+<td>pre-filter</td>
+</tr>
+<tr>
+<td>risk per lot</td>
+<td>175.52 × $1.0005 = <strong>$175.58</strong></td>
+<td>spec</td>
+</tr>
+<tr>
+<td>budget at 0.75 % of $6 336</td>
+<td>$47.52</td>
+<td>equity</td>
+</tr>
+<tr>
+<td><strong>volume</strong></td>
+<td>47.52 / 175.58 = 0.2707 → <strong>0.271 lots</strong> (step 0.001)</td>
+<td><code>size_by_spec</code></td>
+</tr>
+<tr>
+<td>margin needed (1:1000)</td>
+<td>0.271 × $42 = <strong>$11.4</strong></td>
+<td>spec</td>
+</tr>
+</tbody>
+</table>
+<p>At <strong>5 % risk</strong> the same setup would be <strong>1.805 lots</strong> and a 1R loss would be
+$316. Both are "correct" arithmetic — only one of them is survivable.</p>
+<h2 id="14-the-two-brains-llm-and-quant-ensemble">1.4 The two brains: LLM and quant ensemble</h2>
+<p><strong>Brain = LLM</strong> (default). The model is called with the brief above; it returns
+the JSON contract in §1.5. On your install this is <strong>DeepSeek</strong>
+(<code>agent_o.model = deepseek-flash</code>, or <code>deepseek-v4-pro</code> in the other dashboard
+instance). If the call fails, times out, or you hit the per-minute call limit,
+the desk <strong>falls back to the quant brain</strong> for that symbol — it never sits idle
+with a broken brain.</p>
+<p><strong>Brain = Quant only.</strong> No LLM at all: the six mechanical engines
+(<code>trend_pullback</code>, <code>breakout_retest</code>, <code>liquidity_sweep</code>, <code>orderblock_fvg</code>,
+<code>ema_stack_momentum</code>, <code>mean_reversion_bb</code>) vote, the ensemble picks the
+strongest side and confidence, and Agent O converts that into a plan with the
+persona's stop/target geometry. Use it as a <strong>control group</strong>: if the LLM is not
+beating the quant brain on the same persona and watchlist over 30+ trades, the
+LLM is not adding value <em>on that setup</em> and you should change something.</p>
+<p>Both brains go through the <strong>same</strong> validation, sizing, execution and
+management code. The AI can never bypass the risk desk.</p>
+<h2 id="15-the-decision-contract-what-the-ai-must-return">1.5 The decision contract (what the AI must return)</h2>
+<pre><code class="language-json">{
+  &quot;analysis&quot;: &quot;&lt;= 45 words: what price is doing right now and why&quot;,
+  &quot;bias&quot;: &quot;bullish | bearish | neutral&quot;,
+  &quot;decision&quot;: &quot;BUY | SELL | WAIT&quot;,
+  &quot;conviction&quot;: 0,
+  &quot;setup&quot;: &quot;pullback | breakout-retest | sweep-reclaim | trend-continuation | momentum | range-fade | other&quot;,
+  &quot;entry&quot;: 0.0,
+  &quot;stop_loss&quot;: 0.0,
+  &quot;take_profit&quot;: 0.0,
+  &quot;rr&quot;: 0.0,
+  &quot;thesis&quot;: &quot;&lt;= 25 words&quot;,
+  &quot;invalidation&quot;: &quot;&lt;= 20 words: the exact condition that kills this idea&quot;,
+  &quot;manage&quot;: &quot;&lt;= 20 words: how to trail this position&quot;,
+  &quot;key_levels&quot;: {&quot;resistance&quot;: [], &quot;support&quot;: []}
+}
+</code></pre>
+<p>Why this matters: <strong><code>invalidation</code> is not decoration.</strong> It is stored on the
+trade and fed back to the model on every AI review — that is how the AI decides
+<code>CLOSE</code> when the reason for the trade is gone, instead of hoping.</p>
+<h2 id="16-the-house-rules-ten-ways-the-ai-gets-told-no">1.6 The house rules — ten ways the AI gets told "no"</h2>
+<p><code>AGENT_O.validate()</code> turns the model's JSON into a tradable plan, or refuses it
+with a recorded reason. None of these can be argued with:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Failure message you will see in the diary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decision must be BUY or SELL</td>
+<td>anything else → recorded as WAIT with the model's <code>analysis</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Conviction ≥ threshold</strong> (max of your <code>min_conviction</code> and the persona's, + governor boost)</td>
+<td><code>conviction 58 &lt; 68 threshold</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>A stop is mandatory</strong></td>
+<td><code>no stop loss given — refusing an unprotected idea</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Stop must be on the <strong>correct side</strong></td>
+<td><code>stop above entry on a BUY — invalid geometry</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Stop tighter than <code>max(broker min stop, 0.8 × persona sl_atr × ATR)</code> is <strong>widened</strong> to that floor</td>
+<td>shown as <code>widened_to_broker_min</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Stop wider than <code>persona max_sl_atr × ATR</code> is <strong>refused</strong></td>
+<td><code>stop 8.20 is 4.1×ATR — wider than The Intraday limit of 3.0×ATR</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Target must be on the correct side</td>
+<td><code>target on the wrong side of entry</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Target below the persona's <strong>min R:R</strong> → <em>extended</em> to min R:R (never shrunk)</td>
+<td>silent, shown as <code>rr</code> in the plan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Price must not have run away from the analysed entry</td>
+<td><code>price moved away from the analysed entry (&gt;0.45×ATR) — skipping</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Quote must still exist</td>
+<td>no bid/ask → no trade</td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>portfolio guards</strong> (<code>AGENT_O.guard()</code>), also hard:</p>
+<ul>
+<li>governor pause active → <em>"risk governor pause until HH:MM"</em></li>
+<li><code>max_open</code> (Agent O's own open trades) reached</li>
+<li>already in a position on this symbol</li>
+<li><code>max_trades_per_day</code> reached (<code>daily trade cap reached (14/14)</code>)</li>
+<li><code>max_trades_per_hour</code> reached</li>
+<li><strong>daily loss limit</strong>: realised + floating loss today ≥ <code>risk.max_daily_loss_pct</code>
+  of equity → <em>"no new risk today"</em></li>
+<li>per-persona <strong>pre-filter</strong>: <code>atr_pct &lt; min_atr_pct</code> (dead market) or
+  <code>spread / ATR &gt; max_spread_atr</code> (too expensive) → symbol skipped before the
+  LLM is even called (this saves API cost)</li>
+</ul>
+<h2 id="17-execution-placing-verifying-repairing-closing">1.7 Execution: placing, verifying, repairing, closing</h2>
+<p>The single most important engineering fix in 2.0:</p>
+<blockquote>
+<p><strong>The MCP bridge reports success even when the broker rejects the request.</strong></p>
+</blockquote>
+<p>So the desk never trusts a reply. <code>SUPERVISOR.execute()</code> does:</p>
+<ol>
+<li><strong>Size</strong> from the spec (<code>size_by_spec</code>), refuse if the minimum lot overshoots
+   the budget or margin is short.</li>
+<li><strong>Send</strong> a market order (<code>place_market_order</code>).</li>
+<li><strong>Find the position</strong> on the broker by re-reading the position list.</li>
+<li><strong>Attach SL and TP</strong> (<code>modify_position</code>), retrying with a progressively wider
+   stop if the broker says <em>Invalid stops</em>.</li>
+<li><strong>Verify</strong> by reading the position again: is <code>sl</code> really set, at the value we
+   think? The trade record stores the <strong>broker's real fill price and stop</strong>, not
+   the intended ones.</li>
+<li>If after all retries the stop still cannot be attached, the position is
+   <strong>closed immediately</strong> — <em>a naked position is never left behind</em>. (This path
+   fired once during testing: −$52.87, and it was the correct action.)</li>
+<li>Every action emits an SSE event to the dashboard and a line to
+   <code>data/journal.jsonl</code> and <code>data/agent_activity.jsonl</code>.</li>
+</ol>
+<p>Closing is verified the same way: the desk asks the broker for the position
+list and only marks a trade closed when the position is really gone. If the
+broker closed it (SL/TP hit), the realised result is read from the <strong>deal
+history</strong> (<code>LINK.position_result</code>) so the P&amp;L and the exit reason ("SL hit at
+broker") are real.</p>
+<h2 id="18-position-management-break-even-trail-time-stop-ai-review">1.8 Position management: break-even, trail, time stop, AI review</h2>
+<p>The manager thread runs every <code>manage_interval</code> seconds (default 6) and, for
+each open Agent O trade (<code>_manage_one</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Per-persona parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paper fill</strong></td>
+<td>checks SL/TP against bid/ask and closes at the level</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Broker reconciliation</strong></td>
+<td>if the position vanished → realise from deal history; if the broker's SL differs from ours → adopt the broker's</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Naked-stop repair</strong></td>
+<td>broker shows no SL → re-attach immediately (3 widening attempts), else close the trade</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Break-even</strong></td>
+<td>when trade reaches <code>breakeven_r</code>, stop → entry ± 10 % of the original risk</td>
+<td><code>breakeven_r</code></td>
+</tr>
+<tr>
+<td><strong>ATR trailing</strong></td>
+<td>from <code>trail_after_r</code>, stop → price ∓ <code>trail_atr × ATR(current)</code>, only ever in your favour</td>
+<td><code>trail_after_r</code>, <code>trail_atr</code></td>
+</tr>
+<tr>
+<td><strong>Time stop</strong></td>
+<td>if age ≥ <code>time_stop_min</code> <strong>and</strong> R &lt; +0.25 → close: the idea is not working</td>
+<td><code>time_stop_min</code></td>
+</tr>
+<tr>
+<td><strong>Max hold</strong></td>
+<td>hard close at <code>max_hold_min</code></td>
+<td><code>max_hold_min</code></td>
+</tr>
+<tr>
+<td><strong>Stop-loss repair</strong></td>
+<td>any rejection of a stop move is logged and retried</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AI position review</strong> (<code>ai_review</code>, every <code>ai_review_sec</code>): the model is shown
+the current chart of the open trade, the original thesis, the invalidation
+condition and the current R, and must answer:</p>
+<pre><code class="language-json">{&quot;action&quot;: &quot;HOLD | TIGHTEN | CLOSE&quot;, &quot;new_sl&quot;: 0.0, &quot;reason&quot;: &quot;&lt;= 25 words&quot;, &quot;confidence&quot;: 0}
+</code></pre>
+<ul>
+<li><code>HOLD</code> — do nothing</li>
+<li><code>TIGHTEN</code> — move the stop (validated against price and the broker minimum
+  before it is sent; a <code>new_sl</code> on the wrong side or inside the broker's minimum
+  distance is refused)</li>
+<li><code>CLOSE</code> — close now (only if <code>close_on_invalidation</code> is on), with the reason
+  stored on the trade.</li>
+</ul>
+<p>That is the "intelligent exit" — the stop protects you from catastrophe, the AI
+gets you out when the <em>reason</em> for the trade is gone. In your demo it closed
+three scalps with reasons like:</p>
+<blockquote>
+<p><em>"M1 flipped bullish with CHoCH, EMA bull stack, price reclaimed VWAP and
+bullish OB; short thesis invalidated."</em> (−0.48R)
+<em>"M1 CHoCH bullish, EMA stack up, price reclaimed FVG base; short thesis
+invalidated, cut dead trade fast."</em> (−0.32R)</p>
+</blockquote>
+<h2 id="19-the-risk-governor">1.9 The risk governor</h2>
+<p><code>AGENT_O.governor()</code> reads Agent O's own last <strong>10 closed trades</strong> and adapts —
+this is trading the equity curve, not the chart:</p>
+<table>
+<thead>
+<tr>
+<th>Rolling state</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3 losses in a row</strong></td>
+<td>risk <strong>×0.5</strong>, conviction threshold <strong>+8</strong>, <strong>15-minute pause</strong></td>
+</tr>
+<tr>
+<td>last 10 trades net <strong>≤ −4R</strong></td>
+<td>risk ×0.5, conviction +6</td>
+</tr>
+<tr>
+<td>last 10 trades net <strong>≥ +4R</strong></td>
+<td>back to full risk</td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td>normal risk</td>
+</tr>
+</tbody>
+</table>
+<p>The governor is shown in the Agent O pane, written into every decision record
+and into <code>plan.governor</code>, and it was observable on your account: after the
+three scalper losses the state read
+<code>factor 0.5, conviction_boost 8, streak 3, note "3 losses in a row → risk ×0.5, conviction +8, 15 min pause"</code>.</p>
+<h2 id="110-where-everything-is-written-the-evidence-trail">1.10 Where everything is written (the evidence trail)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/settings.json</code></td>
+<td>every setting, API key, MT5 password (chmod 600)</td>
+<td>⚙︎ Settings in the UI, or <code>python3 -c "import json;print(json.dumps(json.load(open('data/settings.json')),indent=1))"</code></td>
+</tr>
+<tr>
+<td><code>data/trades.json</code></td>
+<td>every trade, open and closed, with thesis, invalidation, plan, AI reviews, R, P&amp;L, broker id</td>
+<td>Overview table, or Python</td>
+</tr>
+<tr>
+<td><code>data/agent_o_decisions.jsonl</code></td>
+<td><strong>every AI decision</strong>, including WAITs and refusals, with analysis, thesis, source, model, latency, reason</td>
+<td>the AI decision diary</td>
+</tr>
+<tr>
+<td><code>data/journal.jsonl</code></td>
+<td>orders, closes, engine start/stop, settings changes</td>
+<td><code>tail -f data/journal.jsonl</code></td>
+</tr>
+<tr>
+<td><code>data/agent_activity.jsonl</code></td>
+<td>every agent message (2.7 MB by now)</td>
+<td>📡 Live Activity pane</td>
+</tr>
+<tr>
+<td><code>data/broker_catalog.json</code></td>
+<td>730 symbols with contract specs (runtime copy)</td>
+<td>watchlist browser</td>
+</tr>
+<tr>
+<td><code>data/test_runs/</code></td>
+<td>evidence of the development test trades</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logs/app.log</code>, <code>logs/http.log</code></td>
+<td>server logs</td>
+<td>troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<p>One-liner to summarise your own performance at any time:</p>
+<pre><code class="language-bash">cd &quot;AYT ATM&quot; &amp;&amp; python3 - &lt;&lt;'PY'
+import json, collections
+t = json.load(open('data/trades.json'))
+rows = t.get('trades', t) if isinstance(t, dict) else t
+rows = [r for r in (rows.values() if isinstance(rows, dict) else rows)]
+closed = [r for r in rows if r.get('status') == 'closed']
+for paper in (False, True):
+    c = [r for r in closed if bool(r.get('paper')) == paper]
+    if not c: continue
+    pnl = sum(float(r.get('pnl') or 0) for r in c)
+    wins = sum(1 for r in c if float(r.get('pnl') or 0) &gt; 0)
+    print(f&quot;paper={paper}: n={len(c)} wins={wins} ({100*wins/len(c):.0f}%) net=${pnl:,.2f}&quot;)
+PY
+</code></pre>
+<hr />
+<h1 id="part-2-install-run-connect">Part 2 — Install, run, connect</h1>
+<h2 id="21-launching">2.1 Launching</h2>
+<pre><code class="language-bash">cd &quot;/Users/aacellular/Downloads/AYT ATM&quot;
+python3 AYT_ATM.py                 # normal: server + opens the dashboard in your browser
+python3 AYT_ATM.py --webview       # native macOS window (needs: pip install pywebview)
+python3 AYT_ATM.py --no-browser    # headless (for automation / background running)
+python3 AYT_ATM.py --backend sim   # offline simulator, no MT5 needed (great for training yourself)
+python3 AYT_ATM.py --port 8780     # force a port
+python3 AYT_ATM.py --no-connect    # do not auto-connect to MT5 on start
+</code></pre>
+<p>In Finder you can double-click <strong><code>run.command</code></strong> (macOS) or <code>run.bat</code> (Windows).</p>
+<ul>
+<li>Default address: <strong>http://127.0.0.1:8770</strong> — local only, nothing is exposed to
+  the internet.</li>
+<li>If the port is busy the launcher <strong>silently picks the next free port</strong>
+  (8771, 8772 …). Watch the banner it prints.</li>
+<li><code>--backend auto</code> (the default) connects in this order: <strong>MCP server over
+  stdio</strong> → <strong>MetaTrader5 python module</strong> (Windows only) → <strong>built-in simulator</strong>.</li>
+</ul>
+<h2 id="22-connecting-to-metatrader-5">2.2 Connecting to MetaTrader 5</h2>
+<p>Your setup on this Mac:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MT5 terminal</td>
+<td><code>/Applications/MetaTrader 5.app</code> (Wine bottle) — <code>terminal64.exe</code> must be running and logged in</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td><code>~/.aria/mcp/metatrader-mcp/credentials.env</code> → <code>MT5_LOGIN=5856944</code>, <code>MT5_SERVER='Deriv-Demo'</code></td>
+</tr>
+<tr>
+<td>Bridge launcher</td>
+<td><code>~/.aria/mcp/metatrader-mcp/run-metatrader-mcp.sh</code></td>
+</tr>
+<tr>
+<td>Bridge process</td>
+<td><code>C:\aria-mcp\Python311\python.exe -m metatrader_mcp.cli --login 5856944 --server Deriv-Demo</code></td>
+</tr>
+</tbody>
+</table>
+<p>Checklist before anything else:</p>
+<ol>
+<li><strong>MetaTrader 5 is open and logged in.</strong> The terminal must not be on the
+   login screen.</li>
+<li><strong>Tools → Options → Expert Advisors → "Allow algorithmic trading"</strong> is ticked.</li>
+<li>The dashboard footer shows <code>MT5 connected · mode mcp</code>. You can confirm from
+   the shell:</li>
+</ol>
+<pre><code class="language-bash">curl -s http://127.0.0.1:8770/api/health
+# {&quot;ok&quot;: true, &quot;uptime&quot;: ..., &quot;connected&quot;: true, &quot;mode&quot;: &quot;mcp&quot;, &quot;catalog&quot;: 730, &quot;agent_o&quot;: false}
+</code></pre>
+<ol start="4">
+<li>If it shows <code>connected: false</code>: ⚙︎ <strong>Settings → Reconnect</strong>. The sign-in card
+   also accepts login / password / server and a backend choice.</li>
+</ol>
+<blockquote>
+<p>A symbol is only tradable once it exists in the terminal's Market Watch —
+use <strong>⟳ Sync broker</strong> in the watchlist (Part 3) or add it in MT5 itself.</p>
+</blockquote>
+<h2 id="23-prove-you-are-on-demo-before-you-arm-anything">2.3 Prove you are on DEMO before you arm anything</h2>
+<p>This is not optional. Right now on this machine:</p>
+<ul>
+<li><code>~/.aria/mcp/metatrader-mcp/credentials.env</code> and the running bridge process
+  both say <strong>login 5856944 / server Deriv-Demo</strong> → demo account.</li>
+<li><strong>But</strong> the MCP payload <code>get_account_info</code> returns <code>"account_type": "real"</code> —
+  it is a field the bridge fills in, and it is wrong for this account.</li>
+</ul>
+<p>So <strong>never</strong> trust that field alone. Check in the MT5 window title bar / the
+Navigator → Accounts tree, where it says <code>5856944 - Deriv-Demo: Demo Account</code>.
+And keep this habit: before arming Agent O with <code>Execution = LIVE orders</code>,
+glance at MT5. On a live Deriv account, one careless click is real money.</p>
+<h2 id="24-only-one-instance-at-a-time">2.4 Only one instance at a time</h2>
+<p>Right now <strong>two</strong> dashboards are running against the same <code>data/</code> folder:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Started</th>
+<th>What it holds in memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8770</td>
+<td>06:51</td>
+<td>an <strong>older</strong> settings snapshot (persona Intraday, risk 0.75 %, no mandate, <code>model deepseek-v4-pro</code>)</td>
+</tr>
+<tr>
+<td>8771</td>
+<td>07:20</td>
+<td>your <strong>current</strong> settings (persona Scalper, risk 5 %, mandate, <code>model deepseek-flash</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Both write to the same <code>data/trades.json</code>, <code>data/settings.json</code>,
+<code>data/journal.jsonl</code>. Two engines fighting over one account is how you get
+double positions and numbers you can't reconcile.</p>
+<p><strong>Rule:</strong> run exactly one dashboard. Close the other (Ctrl+C in its terminal, or
+<code>kill &lt;pid&gt;</code>), keep the one that has your settings, and from then on launch
+once.</p>
+<p>Find them:</p>
+<pre><code class="language-bash">lsof -nP -iTCP:8770-8780 -sTCP:LISTEN | grep Python
+pgrep -fl &quot;AYT_ATM.py|app.py&quot;
+</code></pre>
+<h2 id="25-wiring-the-llm">2.5 Wiring the LLM</h2>
+<p>⚙︎ <strong>Settings → AI models</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provider</strong></td>
+<td>16 options (<code>deepseek</code> is what you use). <code>none</code> = pure quant desk</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>free text with a datalist. Click <strong>Load models</strong> to fetch the provider's list</td>
+</tr>
+<tr>
+<td><strong>API key</strong></td>
+<td>stored in <code>data/settings.json</code> (chmod 600)</td>
+</tr>
+<tr>
+<td><strong>Base URL</strong></td>
+<td>optional; needed for custom OpenAI-compatible endpoints, Ollama (<code>http://localhost:11434/v1</code>), LM Studio (<code>http://localhost:1234/v1</code>)</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>0.2–0.3 is right for trading — higher = creative = expensive mistakes</td>
+</tr>
+<tr>
+<td><strong>Max tokens</strong></td>
+<td>900 for the pipeline; Agent O uses its own <code>max_tokens</code> (1100–1300)</td>
+</tr>
+<tr>
+<td><strong>Use AI in the pipeline</strong></td>
+<td>master switch for the LLM in Auto/Strategy modes</td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>⚡ Test connection</strong> — it must return a successful round-trip before you
+arm Agent O. Agent O's own model override lives in the Agent O pane
+(<code>Model override</code>, e.g. <code>deepseek-v4-pro</code>) and its own brain switch
+(<code>Brain: LLM + quant guard rails</code> / <code>Quant only</code>).</p>
+<p><strong>Cost control.</strong> Each Agent O decision is one LLM call; a per-minute cap
+(<code>Max LLM calls / min</code>, default 10) protects your wallet. A 12-symbol watchlist
+with a 15 s scan interval and fast mind is roughly 40–60 calls per scan cycle
+<em>only for symbols that pass the pre-filter</em>; the pre-filter is what keeps the
+bill sane. If you want fewer calls: shorter watchlist, longer <code>scan_interval</code>,
+<code>Brain = quant</code> for the low-quality hours.</p>
+<hr />
+<h1 id="part-3-the-watchlist-every-asset-your-broker-lists">Part 3 — The watchlist: every asset your broker lists</h1>
+<h2 id="31-using-the-broker-browser">3.1 Using the broker browser</h2>
+<p><strong>⚡ Auto Mode → Watchlist</strong> (the same list feeds Auto, Strategy, Grind and
+Agent O):</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chips row</td>
+<td>the active watchlist; <code>×</code> removes a symbol</td>
+</tr>
+<tr>
+<td><strong>Add</strong> box + Add</td>
+<td>type any broker symbol (datalist autocompletes). Unknown names are rejected with <em>"did you mean …?"</em></td>
+</tr>
+<tr>
+<td><strong>⟳ Sync broker</strong></td>
+<td>re-reads the symbol list <strong>and the contract specs</strong> from MT5 (runs the helper inside the Wine bottle — takes a while)</td>
+</tr>
+<tr>
+<td><strong>Search broker symbols…</strong></td>
+<td>search across all 725 tradable symbols</td>
+</tr>
+<tr>
+<td>class chips</td>
+<td>Volatility 32 · Crash/Boom 24 · Step 12 · Jump 5 · Range Break/Drift/DEX 22 · Forex 70 · Metals 9 · Crypto 41 · Commodities 8 · Stock Indices 16 · Stocks &amp; ETFs 481</td>
+</tr>
+<tr>
+<td><strong>+ Add</strong> on a row</td>
+<td>add that symbol</td>
+</tr>
+<tr>
+<td><strong>+ Add top 8 of this class</strong></td>
+<td>bulk-add the 8 most liquid names of a class</td>
+</tr>
+<tr>
+<td><strong>saved watchlists</strong></td>
+<td>save the current list under a name, load it, delete it</td>
+</tr>
+</tbody>
+</table>
+<p>Your saved presets right now: <em>Deriv synthetics (core)</em>, <em>Forex majors</em>,
+<em>Metals &amp; crypto</em> — and a live watchlist of 26 symbols (all the Volatility
+indices plus Boom/Crash/Control Gold), which is why the desk is scanning a lot.</p>
+<h2 id="32-reading-a-contract-spec-row">3.2 Reading a contract-spec row</h2>
+<p>Every row shows <code>lot min–max (step) · min stop · $ per point</code>. Decode with real
+catalogue rows:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>digits</th>
+<th>min lot</th>
+<th>step</th>
+<th>max lot</th>
+<th>broker min stop</th>
+<th>spread</th>
+<th>$ per 1.0 move per lot</th>
+<th>margin/lot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volatility 75 Index</td>
+<td>2</td>
+<td>0.01</td>
+<td>0.001</td>
+<td>15</td>
+<td><strong>107.70</strong></td>
+<td>15.43</td>
+<td>1.00</td>
+<td>$42</td>
+</tr>
+<tr>
+<td>Volatility 100 (1s) Index</td>
+<td>2</td>
+<td><strong>1.00</strong></td>
+<td>0.01</td>
+<td>330</td>
+<td>0.72</td>
+<td>0.93</td>
+<td>1.00</td>
+<td>$1.55</td>
+</tr>
+<tr>
+<td>Volatility 25 Index</td>
+<td>3</td>
+<td>0.50</td>
+<td>0.01</td>
+<td>400</td>
+<td>0.423</td>
+<td>0.331</td>
+<td>1.00</td>
+<td>$0.76</td>
+</tr>
+<tr>
+<td>Volatility 10 Index</td>
+<td>3</td>
+<td>0.50</td>
+<td>0.01</td>
+<td>400</td>
+<td>0.72</td>
+<td>0.188</td>
+<td>1.00</td>
+<td>$0.98</td>
+</tr>
+<tr>
+<td>Volatility 50 Index</td>
+<td>4</td>
+<td><strong>4.00</strong></td>
+<td>0.01</td>
+<td>3700</td>
+<td>0.135</td>
+<td>0.0264</td>
+<td>1.00</td>
+<td>$0.03</td>
+</tr>
+<tr>
+<td>Volatility 250 (1s) Index</td>
+<td>5</td>
+<td><strong>10.0</strong></td>
+<td>0.001</td>
+<td>30</td>
+<td>0.002</td>
+<td>0.00205</td>
+<td>1.148</td>
+<td>$0.001</td>
+</tr>
+<tr>
+<td>Step Index</td>
+<td>1</td>
+<td>0.10</td>
+<td>0.01</td>
+<td>100</td>
+<td>0.80</td>
+<td>0.10</td>
+<td><strong>9.9995</strong></td>
+<td>$7.30</td>
+</tr>
+<tr>
+<td>Boom 1000 Index</td>
+<td>4</td>
+<td>0.20</td>
+<td>0.01</td>
+<td>80</td>
+<td>2.616</td>
+<td>1.7315</td>
+<td>1.00</td>
+<td>$26.95</td>
+</tr>
+<tr>
+<td>Crash 500 Index</td>
+<td>3</td>
+<td>0.20</td>
+<td>0.01</td>
+<td>290</td>
+<td>0.927</td>
+<td>0.327</td>
+<td>1.00</td>
+<td>$7.50</td>
+</tr>
+<tr>
+<td>XAUUSD</td>
+<td>2</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>10</td>
+<td>0.20</td>
+<td>0.19</td>
+<td><strong>99.997</strong></td>
+<td>$459</td>
+</tr>
+<tr>
+<td>EURUSD</td>
+<td>5</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>50</td>
+<td>0.0002</td>
+<td>0.0001</td>
+<td><strong>100 039</strong></td>
+<td>$107</td>
+</tr>
+<tr>
+<td>BTCUSD</td>
+<td>3</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>5</td>
+<td>20.0</td>
+<td>19.37</td>
+<td>1.001</td>
+<td>$56</td>
+</tr>
+</tbody>
+</table>
+<p>Three things to internalise:</p>
+<ol>
+<li><strong><code>$ per 1.0 move per lot</code> is the whole game.</strong> On EURUSD it is 100 039 —
+   one <em>lot</em> moving one full price unit. On Volatility 75 it is 1.00 — one lot
+   moving 1 point. Same "1 lot", 100 000× different risk. That is why the old
+   one-formula sizing was hopeless.</li>
+<li><strong><code>min stop</code> is the broker's hard floor.</strong> If your idea needs a tighter stop
+   than that, the desk widens it (and the position gets smaller).</li>
+<li><strong><code>min lot</code> decides whether a symbol is tradable at your risk level.</strong> Risk of
+   the smallest possible position = <code>min_lot × stop_distance × $/point</code>. If that
+   is more than your budget, the trade is refused — correctly.</li>
+</ol>
+<p>Example of that refusal: <strong>Volatility 50 Index</strong> has <code>min_lot 4.00</code>. On a $6 336
+account at 0.75 % risk the budget is $47.52. A 1.4×ATR stop there is ~400 price
+units → the smallest position risks 4 × 400 × 1.00 = <strong>$1 600 = 25 % of the
+account</strong>. <code>size_by_spec</code> refuses it with a plain-English reason. On a $200 000
+account the same trade is fine. That is the broker-spec engine doing its job.</p>
+<h2 id="33-your-730-symbols-class-by-class">3.3 Your 730 symbols, class by class</h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Count</th>
+<th>Character</th>
+<th>Notes for trading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volatility</strong> (incl. 1s variants)</td>
+<td>32</td>
+<td>constant-volatility synthetic indices (10–250 %, plus 1-second tick variants)</td>
+<td>the core Deriv product; trends well, spreads vary enormously — always check <code>spread / ATR</code></td>
+</tr>
+<tr>
+<td><strong>Crash / Boom</strong></td>
+<td>24</td>
+<td>crash: slow rise + sudden drops; boom: mirror image</td>
+<td>strong directional bias with violent spikes — stops must sit beyond the spike</td>
+</tr>
+<tr>
+<td><strong>Step</strong></td>
+<td>12</td>
+<td>smooth, steady steps, low noise</td>
+<td><code>$/point ≈ 10</code>; trends cleanly; very low ATR%</td>
+</tr>
+<tr>
+<td><strong>Jump</strong></td>
+<td>5</td>
+<td>mostly calm + sudden jumps (10/25/50/75/100)</td>
+<td>the jump can take out a tight stop instantly</td>
+</tr>
+<tr>
+<td><strong>Range Break / Drift / DEX</strong></td>
+<td>22</td>
+<td>mean-reverting ranges and drifting indices</td>
+<td>range-fade setups, not trend following</td>
+</tr>
+<tr>
+<td><strong>Forex</strong></td>
+<td>70</td>
+<td>majors, minors, exotics</td>
+<td>session-dependent; spreads/ATR are favourable in London/NY</td>
+</tr>
+<tr>
+<td><strong>Metals</strong></td>
+<td>9</td>
+<td>gold, silver, …</td>
+<td>XAUUSD <code>$/point = 100</code> per lot</td>
+</tr>
+<tr>
+<td><strong>Crypto</strong></td>
+<td>41</td>
+<td>BTC, ETH, …</td>
+<td>wide spreads; weekend gaps</td>
+</tr>
+<tr>
+<td><strong>Commodities</strong></td>
+<td>8</td>
+<td>oil, gas, …</td>
+<td>session-driven</td>
+</tr>
+<tr>
+<td><strong>Stock Indices</strong></td>
+<td>16</td>
+<td>US/EU/Asia indices</td>
+<td>cash-session only</td>
+</tr>
+<tr>
+<td><strong>Stocks &amp; ETFs</strong></td>
+<td>481</td>
+<td>single names</td>
+<td>cash-session only, gap risk overnight</td>
+</tr>
+</tbody>
+</table>
+<p>Synthetic indices are <strong>24/7</strong> — which is why they suit an AI that scans
+continuously (there is no session to miss), and why the desk gives them a
+different session label.</p>
+<h2 id="34-which-synthetics-actually-suit-an-ai-trader">3.4 Which synthetics actually suit an AI trader</h2>
+<p>Judged on the two things that matter — <strong>spread relative to ATR</strong> and
+<strong>structure quality</strong> — here is the honest ranking of what's on your terminal
+(right now, live):</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>ATR(M5 or stated)</th>
+<th>ATR% of price</th>
+<th>spread ÷ ATR</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volatility 75 Index</strong></td>
+<td>125.4 (M5)</td>
+<td>0.30 %</td>
+<td>0.12</td>
+<td>✅ excellent — clean trends, cheap spread vs range</td>
+</tr>
+<tr>
+<td><strong>Volatility 25 Index</strong></td>
+<td>3.72 (M5)</td>
+<td>0.12 %</td>
+<td>0.09</td>
+<td>✅ very good</td>
+</tr>
+<tr>
+<td><strong>Volatility 10 Index</strong></td>
+<td>4.60 (M15)</td>
+<td>0.09 %</td>
+<td>0.04</td>
+<td>✅ very good, calmer, good for Day Trader</td>
+</tr>
+<tr>
+<td><strong>XAUUSD</strong></td>
+<td>3.11 (M5)</td>
+<td>0.085 %</td>
+<td>0.06</td>
+<td>✅ good, but behaviour is session-driven</td>
+</tr>
+<tr>
+<td><strong>Volatility 100 (1s) Index</strong></td>
+<td>4.90 (M1)</td>
+<td>0.21 %</td>
+<td>0.19</td>
+<td>⚠️ OK for Intraday, <strong>too noisy for M1 scalping</strong> (see Part 8)</td>
+</tr>
+<tr>
+<td><strong>Step Index</strong></td>
+<td>2.88 (M5)</td>
+<td>0.04 %</td>
+<td>0.03</td>
+<td>⚠️ very low ATR% — <code>min_atr_pct 0.03–0.05</code> filters will often reject it; use wider targets</td>
+</tr>
+<tr>
+<td><strong>EURUSD</strong></td>
+<td>0.0006 (M15)</td>
+<td>0.057 %</td>
+<td>0.16</td>
+<td>⚠️ R:R must be big enough to cover the spread; London/NY only</td>
+</tr>
+<tr>
+<td><strong>Boom/Crash &amp; Jump</strong></td>
+<td>spiky</td>
+<td>—</td>
+<td>0.2–0.6+</td>
+<td>⚠️ only with stops placed beyond the spike; the AI's <code>max_sl_atr</code> will often refuse</td>
+</tr>
+<tr>
+<td><strong>Volatility 250 (1s)</strong></td>
+<td>tiny price</td>
+<td>—</td>
+<td>—</td>
+<td>⚠️ <code>min_lot 10</code>, 5 digits, spread ≈ stop distance → usually rejected, and rightly</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> keep the working watchlist to <strong>6–10 symbols</strong>, dominated by
+<strong>Volatility 75, Volatility 25, Volatility 10, Volatility 100 (1s)</strong> and maybe
+XAUUSD/one forex major. Scanning 26 symbols does not create edge; it creates
+API bills and 26 mediocre decisions per cycle.</p>
+<h2 id="35-watchlist-recipes">3.5 Watchlist recipes</h2>
+<p>Save each as a preset so you can switch in one click:</p>
+<table>
+<thead>
+<tr>
+<th>Preset name</th>
+<th>Symbols</th>
+<th>Use with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Swing synthetics</code></td>
+<td>Volatility 75, Volatility 25, Volatility 10, Volatility 30</td>
+<td>🌊 Swing / 📅 Day Trader</td>
+</tr>
+<tr>
+<td><code>Intraday synthetics</code></td>
+<td>Volatility 75, Volatility 25 Index, Volatility 100 (1s), Crash 500, Boom 1000</td>
+<td>🕐 Intraday</td>
+</tr>
+<tr>
+<td><code>Scalp core</code></td>
+<td>Volatility 75, Volatility 25 Index, Volatility 100 (1s)</td>
+<td>⚡ Scalper (only after Part 9 Stage 2)</td>
+</tr>
+<tr>
+<td><code>FX + gold</code></td>
+<td>EURUSD, GBPUSD, USDJPY, XAUUSD</td>
+<td>Day Trader during London/NY</td>
+</tr>
+<tr>
+<td><code>Control group</code></td>
+<td>exactly the same symbols as your test preset</td>
+<td>The quant-brain comparison run</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="part-4-agent-o-the-ai-trader">Part 4 — Agent O, the AI trader</h1>
+<h2 id="41-what-agent-o-is-and-why-it-is-not-a-bot">4.1 What Agent O is (and why it is not a bot)</h2>
+<p>A bot follows <code>if rsi &lt; 30 then buy</code>. Agent O does this instead, per symbol,
+every scan:</p>
+<pre><code>read 3 timeframes  →  brief the model  →  validate the answer against 10 house rules
+     →  size from the broker spec  →  send the order  →  verify on the broker
+     →  attach + verify SL/TP  →  manage on every tick  →  AI re-reads the trade
+     →  journal everything  →  adapt with the risk governor
+</code></pre>
+<p>Two consequences that matter:</p>
+<ul>
+<li><strong>It says WAIT most of the time.</strong> In your own diary there are 96 recorded
+  decisions and the large majority are WAIT with a written reason. That is
+  correct behaviour, not a malfunction.</li>
+<li><strong>It improvises inside a frame.</strong> The model chooses the setup, the level and
+  the invalidation; the frame (stop envelope, R:R floor, risk %, caps) is not
+  negotiable. This is exactly how a prop desk works — the trader has discretion,
+  the risk desk has veto.</li>
+</ul>
+<h2 id="42-the-four-personas-field-by-field">4.2 The four personas, field by field</h2>
+<p>Each persona is a complete trading plan — timeframes, risk, stop envelope,
+target, break-even, trailing, time stops, caps, cadence and a written style.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>⚡ The Scalper</th>
+<th>🕐 The Intraday</th>
+<th>📅 The Day Trader</th>
+<th>🌊 The Swing Trader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry / confirm / context TF</td>
+<td>M1 / M5 / M15</td>
+<td>M5 / M15 / H1</td>
+<td>M15 / H1 / H4</td>
+<td>H1 / H4 / D1</td>
+</tr>
+<tr>
+<td>Candles read</td>
+<td>120 / 120 / 150</td>
+<td>200 / 200 / 200</td>
+<td>220 / 220 / 200</td>
+<td>240 / 240 / 200</td>
+</tr>
+<tr>
+<td>Risk per trade (persona default)</td>
+<td>0.5 %</td>
+<td>0.75 %</td>
+<td>1.0 %</td>
+<td>1.25 %</td>
+</tr>
+<tr>
+<td>Max open</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Max trades / day</td>
+<td>40</td>
+<td>14</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Max trades / hour</td>
+<td>15</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Min conviction</strong></td>
+<td>68</td>
+<td>65</td>
+<td>66</td>
+<td>63</td>
+</tr>
+<tr>
+<td><strong>Min R:R</strong></td>
+<td>1.3</td>
+<td>1.7</td>
+<td>2.0</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>Recommended target</td>
+<td>1.6R</td>
+<td>2.0R</td>
+<td>2.4R</td>
+<td>3.0R</td>
+</tr>
+<tr>
+<td>Stop = sl_atr × ATR</td>
+<td>1.1</td>
+<td>1.4</td>
+<td>1.8</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td><strong>Max stop</strong> (max_sl_atr × ATR)</td>
+<td>2.4</td>
+<td>3.0</td>
+<td>3.5</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>Break-even at</td>
+<td>+0.6R</td>
+<td>+0.9R</td>
+<td>+1.0R</td>
+<td>+1.0R</td>
+</tr>
+<tr>
+<td>Trailing starts at</td>
+<td>+0.8R</td>
+<td>+1.0R</td>
+<td>+1.2R</td>
+<td>+1.5R</td>
+</tr>
+<tr>
+<td>Trail distance</td>
+<td>0.9 × ATR</td>
+<td>1.2 × ATR</td>
+<td>1.6 × ATR</td>
+<td>2.2 × ATR</td>
+</tr>
+<tr>
+<td>Time stop (close if &lt; +0.25R)</td>
+<td>25 min</td>
+<td>150 min</td>
+<td>7 h</td>
+<td>— (off)</td>
+</tr>
+<tr>
+<td>Max hold (hard close)</td>
+<td>45 min</td>
+<td>8 h</td>
+<td>18 h</td>
+<td><strong>7 days</strong></td>
+</tr>
+<tr>
+<td>Scan interval</td>
+<td>15 s</td>
+<td>25 s</td>
+<td>45 s</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>AI review interval</td>
+<td>35 s</td>
+<td>75 s</td>
+<td>150 s</td>
+<td>300 s</td>
+</tr>
+<tr>
+<td>Max candidates / scan</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Min ATR % (dead-market filter)</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.04</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>Max spread ÷ ATR</td>
+<td>0.30</td>
+<td>0.28</td>
+<td>0.25</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>Cooldown after a trade on a symbol</td>
+<td>180 s</td>
+<td>180 s</td>
+<td>300 s</td>
+<td>600 s</td>
+</tr>
+<tr>
+<td><strong>Style in one line</strong></td>
+<td>momentum + liquidity on M1, aligned with M5</td>
+<td>M15 trend, M5 pullback into EMA/structure/FVG</td>
+<td>selective, H1+H4 narrative, 2 good trades is a great day</td>
+<td>H4/D1 bias, multi-day holds, 3R+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read the <code>Max stop</code> row carefully</strong> — it is the house rule that refuses the
+trade if the model proposes a stop wider than <code>max_sl_atr × ATR</code>. It is what
+stops the AI from "hiding" a bad entry behind a huge stop.</p>
+<h2 id="43-when-to-use-which-persona">4.3 When to use which persona</h2>
+<table>
+<thead>
+<tr>
+<th>If you have…</th>
+<th>Use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 minutes and a quiet, trending synthetic</td>
+<td>⚡ <strong>Scalper</strong></td>
+<td>fast feedback — but the <strong>hardest</strong> persona (see 8.2)</td>
+</tr>
+<tr>
+<td>2–4 hours in front of the screen</td>
+<td>🕐 <strong>Intraday</strong></td>
+<td>best balance of signal quality and opportunity; the shipped default</td>
+</tr>
+<tr>
+<td>a day job, check twice a day</td>
+<td>📅 <strong>Day Trader</strong></td>
+<td>2–5 trades/day, 2R+ targets, H1/H4 bias</td>
+</tr>
+<tr>
+<td>patience and a multi-day view</td>
+<td>🌊 <strong>Swing Trader</strong></td>
+<td>few trades, wide stops, needs a bigger account to size properly</td>
+</tr>
+<tr>
+<td>a strategy text you want obeyed</td>
+<td><strong>Day Trader</strong> or <strong>Intraday</strong>, with your text as the <strong>mandate</strong></td>
+<td>the persona's timeframes must match the timeframes your strategy talks about (see 4.5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest ranking for a beginner with a $6k demo:</strong> Intraday (best) → Day Trader
+→ Swing (needs bigger stops → smaller size → slower learning) → Scalper (last;
+it is the spread-noise meat grinder).</p>
+<h2 id="44-every-agent-o-setting-explained">4.4 Every Agent O setting explained</h2>
+<p>The <strong>Agent O configuration</strong> card, field by field, with the value you should
+think about:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>What it really does</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Persona cards</strong></td>
+<td>—</td>
+<td>click to switch; changes timeframes, stop envelope, R:R, caps, cadence</td>
+<td>one at a time</td>
+</tr>
+<tr>
+<td><strong>Risk per trade (%)</strong></td>
+<td>0.75</td>
+<td>Agent O's own risk override (it ignores <code>risk.risk_per_trade_pct</code>). <code>risk_amount = equity × pct/100 × governor factor</code></td>
+<td><strong>0.5–1.0</strong> on demo; 0.25–0.5 live</td>
+</tr>
+<tr>
+<td><strong>Min conviction (0-100)</strong></td>
+<td>62</td>
+<td>the bar; effective bar = <code>max(this, persona.min_conviction) + governor boost</code></td>
+<td>62–70. Lower = more trades, worse trades</td>
+</tr>
+<tr>
+<td><strong>Max open trades</strong></td>
+<td>3</td>
+<td>simultaneous Agent O positions</td>
+<td>2–3</td>
+</tr>
+<tr>
+<td><strong>Max trades / day</strong></td>
+<td>25</td>
+<td>Agent O's own cap</td>
+<td>6–15</td>
+</tr>
+<tr>
+<td><strong>Scan interval (s)</strong></td>
+<td>20</td>
+<td>how often the scanner runs a full cycle</td>
+<td>20–45</td>
+</tr>
+<tr>
+<td><strong>Manage interval (s)</strong></td>
+<td>6</td>
+<td>how often SL/TP/BE/trail/time-stop are checked</td>
+<td>5–10</td>
+</tr>
+<tr>
+<td><strong>Brain</strong></td>
+<td>LLM + quant guard rails</td>
+<td><code>Quant only</code> = the 6 engines, no API cost</td>
+<td>LLM</td>
+</tr>
+<tr>
+<td><strong>Mind</strong></td>
+<td>Fast</td>
+<td><code>Fast</code> = reasoning switches off (~2–4 s per decision); <code>Deep</code> = full chain-of-thought (30 s+, more tokens)</td>
+<td>Fast for Scalper/Intraday; Deep for Day/Swing</td>
+</tr>
+<tr>
+<td><strong>Model override</strong></td>
+<td>empty</td>
+<td>per-Agent-O model, e.g. <code>deepseek-v4-pro</code></td>
+<td>Deep/Swing → the strongest model you have</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>0.25–0.3</td>
+<td>randomness of the answer</td>
+<td>0.2–0.3</td>
+</tr>
+<tr>
+<td><strong>Max LLM calls / min</strong></td>
+<td>10</td>
+<td>hard rate limit protecting your API bill</td>
+<td>6–12</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>Paper (code default)</td>
+<td><strong>LIVE orders (broker)</strong> vs Paper (simulated fills)</td>
+<td>Paper for Stage 1, LIVE on demo for Stage 2</td>
+</tr>
+<tr>
+<td><strong>Mandate</strong></td>
+<td>empty</td>
+<td>your playbook; <strong>defaults to your Strategy Mode text</strong> if empty</td>
+<td>see 4.5</td>
+</tr>
+<tr>
+<td><strong>Auto-execute</strong></td>
+<td>on</td>
+<td>off = proposals are logged but no order is sent</td>
+<td>on when testing, off when learning</td>
+</tr>
+<tr>
+<td><strong>AI reviews open trades</strong></td>
+<td>on</td>
+<td>the <code>HOLD/TIGHTEN/CLOSE</code> review</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>AI may close on invalidation</strong></td>
+<td>on</td>
+<td>lets the model close trades itself</td>
+<td>on (the whole point)</td>
+</tr>
+</tbody>
+</table>
+<p>Plus the <strong>▶ Start Agent O / ■ Stop / ⤳ Scan now</strong> buttons, <strong>🔍 AI review now</strong>
+and the per-position <strong>Close</strong> button.</p>
+<p>The pane also shows: the live <strong>status + last thought</strong>, <strong>Performance</strong> (trades,
+win %, avg R, PF, net P&amp;L), <strong>By persona</strong> table, <strong>Counters</strong> (scans, LLM calls,
+errors, reviews, vetoes), the <strong>risk governor</strong> line, the <strong>AI decision diary</strong>,
+<strong>Agent O positions</strong> (with R, floating P&amp;L, the AI's last action, and the full
+thesis/invalidation/management plan) and the <strong>market read</strong> table (what the AI
+sees per symbol right now).</p>
+<h2 id="45-writing-a-mandate-the-model-can-actually-execute">4.5 Writing a mandate the model can actually execute</h2>
+<p>The mandate is the most under-used weapon in the app. It goes in the prompt
+under <strong>"TRADER'S MANDATE (the account owner's strategy — follow it strictly)"</strong>.</p>
+<h3 id="your-current-mandate-and-the-mismatch">Your current mandate — and the mismatch</h3>
+<p>You have written:</p>
+<blockquote>
+<p><em>only trade Volatility indicies.</em>
+<em>step 1; starting from a 24 hours PD arrays on the 24hrs timeframe.</em>
+<em>step 2; then go to the 4hrs timeframe PD arrays to confirm from the 24hrs POI,
+then wait for market to react on the 4hrs PD arrays</em>
+<em>step 3; then go to the 1hrs timeframe from the 4hrs POI and look at the market
+structure and wait for the inducement to be taken out either by sweep, breaker
+block or order block..</em>
+<em>step 4; then go to the 15mins timeframe from the 1hrs POI and wait for a FVG
+retest to the direction of the 24hrs bias from the pd arrays we started from.</em>
+<em>step 4; then go to the 2mins timeframe from the 15mins POI FVG and wait for
+the 3mins break of structure or change in character and take the trade from
+the break on the 2mins and set the stoploss at the 2mins low</em></p>
+</blockquote>
+<p>Two problems, and both are structural, not the model's fault:</p>
+<ol>
+<li><strong>The persona you have armed is ⚡ Scalper.</strong> It feeds the model <strong>M1, M5 and
+   M15 only</strong>. Your mandate talks about a 24-hour, 4-hour, 1-hour, 15-minute and
+   2/3-minute cascade. The model <strong>cannot see the 24h or 4h arrays</strong> — they are
+   not in the brief. It will either ignore your mandate or hallucinate those
+   levels. Neither is what you want.</li>
+<li><strong>The mandate asks for five timeframes of confirmed structure.</strong> A single
+   LLM call with three timeframe summaries and a 30-candle table cannot verify a
+   24h→4h→1h→15m PD-array cascade to the standard you mean. It can only
+   approximate it.</li>
+</ol>
+<h3 id="how-to-make-it-executable">How to make it executable</h3>
+<p><strong>Option A — fit the mandate to the persona (recommended).</strong> Use 📅 <strong>Day
+Trader</strong> (M15 / H1 / H4 — its "context" timeframe <em>is</em> H4) or 🌊 <strong>Swing</strong>
+(H1 / H4 / D1 — includes D1, the closest thing to your 24h array). Then rewrite
+the mandate in the timeframes the persona actually reads, and boil it down to
+conditions the model can check:</p>
+<pre><code>Only trade Volatility indices (Volatility 75, Volatility 25, Volatility 10, Volatility 100 (1s)).
+
+BIAS (H4 = context timeframe):
+- Determine the premium/discount array on H4: mark the most recent H4 swing high and
+  swing low, and the H4 supply/demand zone (order block) that caused the last impulse.
+- Long bias only if price is in the DISCOUNT half of that H4 range and above the H4
+  demand zone; short bias only in the PREMIUM half below the H4 supply zone.
+
+SETUP (H1 = confirmation timeframe):
+- Wait until price reaches the H4 zone.
+- Require one of: a liquidity sweep of a prior H1 swing (wick beyond, close back inside),
+  a change of character (CHoCH) on H1, or a break of the H1 order block.
+- No entry while H1 structure still makes lower lows for a long (or higher highs for a short).
+
+ENTRY (M15 = entry timeframe):
+- Enter only after a fair-value gap (FVG) forms in the direction of the H4 bias and
+  price retests it, OR a break of structure (BOS) on M15 in the bias direction.
+- Stop: beyond the M15 swing that invalidates the setup (never tighter than the
+  broker minimum stop, never wider than 2.5 × ATR(M15)).
+- Target: at least 2R, aim for the opposite side of the H1 range.
+- If the H4 and H1 bias disagree, WAIT. If there is no FVG or BOS, WAIT.
+</code></pre>
+<p><strong>Option B — keep the exact five-step cascade, and accept the limit.</strong> Write it
+and understand that the model sees M15/H1/H4 only; the 2m/3m entries must be
+approximated by the entry timeframe you give the persona. If you want the
+literal 24h→4h→1h→15m→2m cascade you need a different tool (or an extension to
+the code that feeds five timeframes).</p>
+<p><strong>What makes a mandate good — checklist:</strong></p>
+<ul>
+<li>☐ names the <strong>symbols/class</strong> allowed</li>
+<li>☐ names the <strong>timeframes</strong> — and they exist in the persona you armed</li>
+<li>☐ states the <strong>bias rule</strong> in terms of price location (premium/discount,
+      above/below a zone), not vibes</li>
+<li>☐ states <strong>one or two entry triggers</strong> the model can verify from the brief
+      (sweep, CHoCH, BOS, FVG retest, EMA pullback, break-retest)</li>
+<li>☐ states the <strong>stop rule</strong> and the <strong>minimum R:R</strong></li>
+<li>☐ ends with an explicit <strong>WAIT rule</strong> ("if X is missing, WAIT")</li>
+<li>☐ is under ~200 words. Every extra paragraph dilutes the ones that matter.</li>
+</ul>
+<h2 id="46-reading-the-ai-decision-diary">4.6 Reading the AI decision diary</h2>
+<p>The diary is the truth serum. Each row: analysis, thesis, invalidation, plan,
+reason, source (<code>llm</code>/<code>quant</code>), model, latency. Examples pulled from your own
+<code>data/agent_o_decisions.jsonl</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Decision</th>
+<th>Conv.</th>
+<th>Source</th>
+<th>Reason (verbatim)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volatility 25 Index</td>
+<td>WAIT</td>
+<td>58</td>
+<td>llm</td>
+<td><em>"Price is at 3036.35, 91-97 % of range, RSI 70+, Stoch 86-94, BB %B 86-99 % across M1/M5/M15 — overextended. M5/M…"</em></td>
+</tr>
+<tr>
+<td>Volatility 25 Index</td>
+<td>WAIT</td>
+<td>55</td>
+<td>llm</td>
+<td><em>"M1/M5/M15 all bullish with BOS and EMA stacks, but price is at 94-98 % of range, RSI 71, Stoch 88-95, BB %B 90-…"</em></td>
+</tr>
+<tr>
+<td>XAUUSD</td>
+<td>WAIT</td>
+<td>58</td>
+<td>llm</td>
+<td><em>"M1 is ranging with a bearish EMA stack and CHoCH bearish, price below VWAP 3674.14 and rejected off the 3673.3…"</em></td>
+</tr>
+<tr>
+<td>XAUUSD</td>
+<td>WAIT</td>
+<td>0</td>
+<td>quant</td>
+<td><em>"no LLM reply and no mechanical setup"</em></td>
+</tr>
+</tbody>
+</table>
+<p>Read it like an auditor. The questions:</p>
+<ol>
+<li><strong>Are the WAITs sensible?</strong> ("price at 97 % of range, RSI 71 → overextended")
+   = yes, the model is protecting capital.</li>
+<li><strong>When it says BUY/SELL, is the thesis specific?</strong> ("M5 swept the prior swing
+   low and reclaimed; H1 demand below; target the H1 range high") — good.
+   ("bullish momentum") — bad, and it will get filtered by the conviction bar.</li>
+<li><strong>Is it repeating the same mistake?</strong> The desk feeds the model its <strong>last 6
+   trades on that persona</strong> with outcomes — check that the behaviour changes
+   after losses.</li>
+<li><strong>Is it being refused by the house rules?</strong> Look for refusals:
+   <em>"stop 8.2 is 4.1×ATR — wider than The Intraday limit of 3.0×ATR"</em> means the
+   model wants unreasonable stops on that symbol → drop the symbol or change
+   persona.</li>
+</ol>
+<h2 id="47-the-open-positions-panel-and-ai-position-review">4.7 The open positions panel and AI position review</h2>
+<p><strong>Agent O positions</strong> shows, per open trade: symbol, side, volume, entry, SL,
+TP, <strong>R</strong>, floating P&amp;L, the AI's last action — and clicking a row shows the
+full <strong>thesis / invalidation / management plan</strong>. The <strong>🔍 AI review now</strong>
+button forces an immediate re-read of every open trade.</p>
+<p>What the AI can do on review, and how it is constrained:</p>
+<table>
+<thead>
+<tr>
+<th>AI action</th>
+<th>How it is executed</th>
+<th>Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOLD</code></td>
+<td>nothing (recorded)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>TIGHTEN</code></td>
+<td><code>new_sl</code> validated: correct side of price, ≥ broker min stop distance, better than the current stop; then sent and <strong>verified</strong></td>
+<td>refused if it would be rejected</td>
+</tr>
+<tr>
+<td><code>CLOSE</code></td>
+<td>full close (broker verified)</td>
+<td>only if <strong>AI may close on invalidation</strong> is on</td>
+</tr>
+</tbody>
+</table>
+<p>Plus the deterministic protections that do not need the AI: break-even, ATR
+trail, time stop, max hold, stop repair, broker reconciliation.</p>
+<h2 id="48-fast-vs-deep-mind-model-choice-temperature-cost">4.8 Fast vs deep mind, model choice, temperature, cost</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Use when</th>
+<th>Cost/latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mind = fast</code></td>
+<td>Scalper, Intraday; most demo work</td>
+<td>2–4 s, cheapest; reasoning tokens off</td>
+</tr>
+<tr>
+<td><code>Mind = deep</code></td>
+<td>Day Trader, Swing Trader; weekly review</td>
+<td>30 s+, more tokens, better structured reasoning</td>
+</tr>
+<tr>
+<td><code>Brain = quant</code></td>
+<td>API down, or as the <strong>control group</strong></td>
+<td>free, instant</td>
+</tr>
+<tr>
+<td><code>Model override</code></td>
+<td>stronger model for deep/higher timeframes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>Temperature</code></td>
+<td>0.2–0.3 — anything above 0.5 makes the JSON less consistent</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Note: in the 8770 instance the override is <code>deepseek-v4-pro</code>; in the 8771
+instance it is <code>deepseek-flash</code>. <strong>Pick one and standardise</strong>, otherwise your
+results are not comparable across runs.</p>
+<h2 id="49-paper-vs-live">4.9 Paper vs live</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Paper</th>
+<th>Live orders (broker)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happens</td>
+<td>fills simulated at bid/ask, P&amp;L simulated</td>
+<td>real order on the MT5 account (demo here)</td>
+</tr>
+<tr>
+<td>Broker rejects (invalid stops/volume)</td>
+<td>never happens</td>
+<td>happens — and the desk handles it</td>
+</tr>
+<tr>
+<td>Slippage, spread, requotes</td>
+<td>none</td>
+<td>real</td>
+</tr>
+<tr>
+<td>Use in</td>
+<td>Stage 1 (learning the diary, testing mandates)</td>
+<td>Stage 2+ (true forward test)</td>
+</tr>
+</tbody>
+</table>
+<p>Set with <strong>Execution → LIVE orders (broker) / Paper</strong>. The setting is per Agent O
+(<code>agent_o.paper</code>); Auto/Strategy/Grind have their own (<code>engine.paper</code>).</p>
+<blockquote>
+<p>In the current build the Agent O default is <code>paper: true</code>, but <strong>your settings
+file has <code>paper: false</code></strong> — Agent O is sending real orders to Deriv-Demo. That
+is the right place to be <em>after</em> Stage 1, not before.</p>
+</blockquote>
+<h2 id="410-the-operating-routine">4.10 The operating routine</h2>
+<p><strong>Before you arm it (5 minutes)</strong></p>
+<ol>
+<li>MT5 open, logged in, algo trading allowed; <code>curl …/api/health</code> → connected</li>
+<li>One dashboard only</li>
+<li>Watchlist ≤ 10 symbols, all with <code>spread/ATR</code> sane (the market-read table
+   shows it)</li>
+<li>Persona chosen; risk %, conviction, caps set per §7.4</li>
+<li>Mandate written in the persona's timeframes</li>
+<li>Execution = Paper (Stage 1) or LIVE on demo (Stage 2)</li>
+<li>⚙︎ Settings → ⚡ Test connection → OK</li>
+</ol>
+<p><strong>During the session (every 20–30 min)</strong></p>
+<ul>
+<li>Read the <strong>last thought</strong> and a few diary rows. Are the WAITs sensible?</li>
+<li>Look at <strong>Agent O positions</strong>: every open trade must show SL and TP. No SL
+  = stop and investigate (the manager should have repaired it).</li>
+<li>Check the governor line: if it says <em>risk ×0.5, 15 min pause</em>, that is the app
+  protecting you. Do not override it.</li>
+</ul>
+<p><strong>At the end of the day (10 minutes — the part that makes you money)</strong></p>
+<ol>
+<li><code>python3</code> the summary snippet in §1.10 — write the day's numbers down:
+   trades, wins, avg R, net.</li>
+<li>Read the closed trades' <strong>close_reason</strong>: how many were <code>SL</code>, <code>TP</code>, <code>AI close</code>,
+   <code>time stop</code>? A strategy whose exits are mostly <code>time stop</code> has no edge.</li>
+<li>Ask: <strong>did any single decision break a rule I set?</strong> If yes, fix the rule, not
+   the trade.</li>
+<li>Log the equity. One line per day, in a text file. In two weeks you will have
+   the only data that matters.</li>
+</ol>
+<hr />
+<h1 id="part-5-strategy-mode-make-the-desk-trade-your-playbook">Part 5 — Strategy Mode: make the desk trade your playbook</h1>
+<h2 id="51-from-plain-english-to-machine-rules">5.1 From plain English to machine rules</h2>
+<p><strong>🎯 Strategy Mode</strong> is the bridge between how you think and what a machine can
+check. Type your strategy in the <strong>Your strategy</strong> box (plain English), press
+<strong>Parse strategy</strong> — optionally with <strong>Let the LLM refine the rules</strong> ticked —
+and read the rules box that appears.</p>
+<p>Two layers are produced:</p>
+<ol>
+<li><strong>Deterministic parser</strong> (<code>strategies.parse_strategy_text</code>) — regex
+   extraction of concrete numbers and keywords:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Extracted key</th>
+<th>Triggered by, e.g.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_rr</code></td>
+<td>"minimum RR 2", "risk reward of 1.8"</td>
+</tr>
+<tr>
+<td><code>rsi_buy</code></td>
+<td>"RSI below 40" (buy ceiling)</td>
+</tr>
+<tr>
+<td><code>rsi_sell</code></td>
+<td>"RSI above 60" (sell floor)</td>
+</tr>
+<tr>
+<td><code>min_adx</code></td>
+<td>"ADX above 22"</td>
+</tr>
+<tr>
+<td><code>max_sl_atr</code></td>
+<td>"stop 2*ATR"</td>
+</tr>
+<tr>
+<td><code>risk_pct</code></td>
+<td>"risk 1% per trade"</td>
+</tr>
+<tr>
+<td><code>max_trades</code></td>
+<td>"max 3 trades"</td>
+</tr>
+<tr>
+<td><code>ema_fast</code></td>
+<td>"EMA 20 …"</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>"long only" / "short only"</td>
+</tr>
+<tr>
+<td><code>trend_follow_only</code></td>
+<td>"with the trend", "trend follow"</td>
+</tr>
+<tr>
+<td><code>engines</code></td>
+<td>keywords: pullback / breakout / BOS / retest / sweep / liquidity / order block / FVG / imbalance / SMC / EMA / momentum / ADX / MACD / trend / Bollinger / mean reversion / fade / range</td>
+</tr>
+<tr>
+<td><code>asset_classes</code></td>
+<td>"volatility", "synthetic", "boom/crash", "step index", "jump", "range break", "forex", "metals", "crypto", … (only if you mention them and ≤3 classes)</td>
+</tr>
+<tr>
+<td><code>entry_tf</code>, <code>confirm_tf</code></td>
+<td>two timeframes mentioned, e.g. "M5 entries with H1 confirmation"</td>
+</tr>
+<tr>
+<td><code>sessions</code></td>
+<td>"london", "new york", "asia"</td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><strong>LLM interpretation</strong> (when enabled) — the model returns
+   <code>interpretation</code> (2–4 sentences: what this trader is really doing, the edge,
+   and what the desk must NOT do), <code>risk_notes</code>, and may refine every rule
+   (<code>min_rr</code>, <code>min_confidence</code>, <code>min_adx</code>, <code>rsi_buy</code>, <code>rsi_sell</code>, <code>max_sl_atr</code>,
+   <code>risk_pct</code>, <code>engines</code>, <code>side</code>, <code>trend_follow_only</code>, <code>asset_classes</code>,
+   <code>sessions</code>, <code>entry_tf</code>, <code>confirm_tf</code>).</li>
+</ol>
+<p>Example:</p>
+<blockquote>
+<p><em>"I trade trend pullbacks on M1 when the M15 trend is up. Buy when RSI drops
+below 40 and price touches EMA20, risk 1% per trade, minimum RR 2, ADX above
+22, long only, volatility indices."</em></p>
+</blockquote>
+<p>→ <code>engines=[trend_pullback, ema_stack_momentum]</code>, <code>side=BUY</code>, <code>rsi_buy=40</code>,
+<code>min_adx=22</code>, <code>min_rr=2</code>, <code>risk_pct=1</code>, <code>asset_classes=[volatility]</code>,
+<code>trend_follow_only=True</code> … and the LLM adds an interpretation the desk keeps.</p>
+<h2 id="52-how-the-rules-gate-every-signal">5.2 How the rules gate every signal</h2>
+<p><code>strategies._rules_gate()</code> runs on <strong>every</strong> candidate signal before it can
+become a trade:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rsi_buy</code></td>
+<td>a BUY is blocked if entry-TF <strong>RSI &gt; rsi_buy</strong> → <em>"RSI 46.2 above the strategy's buy ceiling 40"</em></td>
+</tr>
+<tr>
+<td><code>rsi_sell</code></td>
+<td>a SELL is blocked if RSI &lt; rsi_sell</td>
+</tr>
+<tr>
+<td><code>min_adx</code></td>
+<td>blocked if <code>max(ADX HTF, ADX LTF) &lt; min_adx</code></td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>BUY-only / SELL-only</td>
+</tr>
+<tr>
+<td><code>engines</code></td>
+<td>the Analyst may only use the engines you allowed</td>
+</tr>
+<tr>
+<td><code>asset_classes</code></td>
+<td>symbols outside your classes are ignored</td>
+</tr>
+<tr>
+<td><code>sessions</code></td>
+<td>outside your sessions → no trades</td>
+</tr>
+<tr>
+<td><code>risk_pct</code>, <code>min_rr</code></td>
+<td>used by the Risk Manager for sizing and target</td>
+</tr>
+</tbody>
+</table>
+<p>And the LLM's <strong>interpretation</strong> is shown on screen and passed to the Analyst,
+so the mechanical desk "knows" what you meant.</p>
+<blockquote>
+<p><strong>The honest limit:</strong> the parser is keyword-based, so it can only enforce what
+it can parse. Write numbers and engine keywords explicitly ("RSI below 40",
+"minimum RR 2", "ADX above 22", "liquidity sweep", "order block", "FVG",
+"breakout retest", "pullback"). Poetic descriptions get an LLM
+interpretation but no enforceable numbers.</p>
+</blockquote>
+<h2 id="53-the-strategy-mandate-pipeline">5.3 The strategy → mandate pipeline</h2>
+<pre><code>your text ──► Parse strategy (rules + interpretation)
+          ──► Run Strategy Mode       (mechanical engines gated by the rules)
+          ──► Agent O → Mandate       (the same text, followed by the LLM)
+</code></pre>
+<p>Agent O's <strong>Mandate</strong> field defaults to your Strategy-Mode text if you leave it
+empty, and the desk's interpretation is passed along with it. So one good piece
+of writing can drive both the mechanical desk and the AI trader.</p>
+<h2 id="54-a-template-that-survives-contact-with-the-market">5.4 A template that survives contact with the market</h2>
+<p>Copy this, fill it in, and keep it under 200 words:</p>
+<pre><code>I trade:            &lt;symbols or asset class&gt;
+Bias timeframe:     &lt;TF&gt; — bias is LONG when &lt;condition&gt;, SHORT when &lt;condition&gt;, else no trade
+Setup timeframe:    &lt;TF&gt; — I wait for &lt;one or two triggers: sweep / CHoCH / BOS / FVG retest / EMA pullback / breakout-retest&gt;
+Entry timeframe:    &lt;TF&gt; — enter on &lt;trigger&gt;. Do not enter if price is already &gt; &lt;X&gt; ATR from the level
+Stop:               beyond &lt;the swing / the FVG / the order block&gt;, never tighter than the broker minimum
+Target:             at least &lt;N&gt;R, or the opposite side of the &lt;TF&gt; range
+Filters:            ADX above &lt;N&gt;, RSI &lt;below/above N&gt; for entries, spread below &lt;N&gt;×ATR, ATR% above &lt;N&gt;
+Sessions:           &lt;any | london | new york | asia&gt;
+Risk:               &lt;N&gt;% per trade, max &lt;N&gt; open, max &lt;N&gt; trades per day
+Never:              &lt;your 1–2 red lines — e.g. no counter-trend trades, no trades in the last hour of the session&gt;
+</code></pre>
+<p>Then use <strong>Backtest Lab</strong> (§6.3) with <em>"Use my Strategy Mode text"</em> ticked to
+check whether the rules you just wrote would have made money on 1 500 candles
+of history before any AI touches them.</p>
+<hr />
+<h1 id="part-6-the-other-modes">Part 6 — The other modes</h1>
+<h2 id="61-auto-mode">6.1 Auto Mode</h2>
+<p>The classic pipeline, run mechanically over the watchlist:</p>
+<pre><code>🔭 Researcher  →  🧠 Analyst  →  🛡️ Risk Manager  →  ⚖️ Supervisor
+   (market brief)   (6 engines)     (size, vetoes)      (order + management)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Watchlist</td>
+<td>see Part 3 — this is the same list</td>
+</tr>
+<tr>
+<td><strong>Analyst filters</strong></td>
+<td>Min confidence (default 62) · Max spread × ATR (0.35) · Min ATR % (0.02) · sessions · asset classes</td>
+</tr>
+<tr>
+<td><strong>▶ Start / ⤳ Scan now</strong></td>
+<td>each scan produces setups; the Risk Manager sizes or vetoes each one with a reason (visible in the Subagents pane)</td>
+</tr>
+<tr>
+<td><strong>Auto-execute</strong></td>
+<td>off = every plan waits for your <strong>approve / reject</strong> in the UI</td>
+</tr>
+<tr>
+<td><code>engine.paper</code></td>
+<td>paper or broker orders for Auto/Strategy/Grind</td>
+</tr>
+</tbody>
+</table>
+<p>Use Auto Mode when you want <strong>many mechanical opinions</strong> (and a paper trail of
+vetoes). It is also the mode whose signals feed the quant brain in Agent O.</p>
+<h2 id="62-grind-mode">6.2 Grind Mode</h2>
+<p>Auto Mode plus an aggressive compounding layer:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profit target (USD) / (% equity)</td>
+<td>50 / 0</td>
+<td>stop when the target is hit (<code>stop_on_target</code>)</td>
+</tr>
+<tr>
+<td>Risk per trade (%)</td>
+<td>1.5</td>
+<td>before the aggression multiplier</td>
+</tr>
+<tr>
+<td><strong>Aggression 1–10</strong></td>
+<td>5</td>
+<td>multiplies risk (see <code>risk.aggression_multiplier</code>)</td>
+</tr>
+<tr>
+<td>Max concurrent</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Max trades / minute · hour · day</td>
+<td>1 / 6 / 20</td>
+<td>trade-rate caps</td>
+</tr>
+<tr>
+<td>Daily loss limit (%)</td>
+<td>5</td>
+<td>halt for the day</td>
+</tr>
+<tr>
+<td>Time stop (minutes)</td>
+<td>45</td>
+<td>close stale trades</td>
+</tr>
+<tr>
+<td>Target RR</td>
+<td>1.5</td>
+<td></td>
+</tr>
+<tr>
+<td>Compound equity · Trail to breakeven at 1R</td>
+<td>on</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Grind is the mode that produced most of the real trades in your <code>trades.json</code>
+today, at 3 % risk per trade with <code>min_rr 1.2</code>. <strong>Treat it as the most
+dangerous mode in the app</strong>: it is designed to trade often and compound, and
+that is exactly the profile that destroys accounts when the edge is not proven.
+If you use it: aggression 2–3, risk ≤ 0.5 %, daily loss limit 3 %.</p>
+<h2 id="63-backtest-lab">6.3 Backtest Lab</h2>
+<p>🧪 <strong>Backtest Lab</strong> replays the same engines and filters on <strong>real MT5
+history</strong> for <strong>any broker symbol</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbol</td>
+<td>any of the 730 (e.g. <code>Volatility 75 Index</code>)</td>
+</tr>
+<tr>
+<td>LTF / HTF</td>
+<td>e.g. M5 / M15, M15 / H1</td>
+</tr>
+<tr>
+<td>Candles</td>
+<td>1500 is a good default (more = slower)</td>
+</tr>
+<tr>
+<td>Min confidence</td>
+<td>62</td>
+</tr>
+<tr>
+<td>Target RR</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>Use my Strategy Mode text</td>
+<td>applies your rules + engines</td>
+</tr>
+</tbody>
+</table>
+<p>Output: <strong>net return, win rate, profit factor, expectancy in R, max drawdown,
+Sharpe, equity curve, results by strategy, full trade log</strong>. Fills are
+conservative — if the stop and the target are both touched in one candle, the
+<strong>stop wins</strong>.</p>
+<p>How to use it properly:</p>
+<ol>
+<li>Backtest <strong>the geometry</strong> you intend to trade live (same LTF/HTF/RR/min
+   confidence as the persona you'll arm).</li>
+<li>Run it on <strong>all</strong> symbols of your watchlist. Keep the symbols with PF &gt; 1.2
+   and ≥ 30 trades in-sample.</li>
+<li>Change one parameter at a time. Ten variants per symbol is data snooping; two
+   is research.</li>
+<li>Remember the gap: the backtest tests the <strong>mechanical engines</strong>, not Agent
+   O's LLM. It tells you whether the <em>symbol + timeframe + R:R</em> combination has
+   an exploitable structure at all. If the mechanical version is hopeless on a
+   symbol, the LLM has to be extraordinary to fix it there.</li>
+</ol>
+<h2 id="64-subagents-live-activity">6.4 Subagents &amp; Live Activity</h2>
+<ul>
+<li><strong>🤖 Subagents</strong> — the four pipeline agents, their status, last message, run
+  counters, latency. If the Risk Manager is vetoing everything, read its reasons
+  here.</li>
+<li><strong>📡 Live Activity</strong> — the raw event stream (SSE) of every message, veto and
+  order.</li>
+</ul>
+<hr />
+<h1 id="part-7-risk-where-the-money-is-actually-made">Part 7 — Risk: where the money is actually made</h1>
+<h2 id="71-the-sizing-formula-with-live-numbers">7.1 The sizing formula, with live numbers</h2>
+<pre><code>risk_amount  = equity × risk_per_trade_pct / 100 × governor_factor
+stop_distance = max(idea_stop, broker_min_stop × 1.10 + spread)        (capped by persona max_sl_atr × ATR)
+volume        = risk_amount / (stop_distance × value_per_unit)          → rounded DOWN to vol_step, ≥ vol_min, ≤ vol_max
+</code></pre>
+<p>Live examples (equity $6 336, <strong>0.75 %</strong> risk → budget <strong>$47.52</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>TF</th>
+<th>ATR</th>
+<th>Stop (×ATR)</th>
+<th>Risk per lot</th>
+<th><strong>Volume</strong></th>
+<th>Margin (1:1000)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volatility 75 Index</td>
+<td>M5</td>
+<td>125.4</td>
+<td>175.5 (1.4×)</td>
+<td>$175.58</td>
+<td><strong>0.271</strong></td>
+<td>$11.4</td>
+</tr>
+<tr>
+<td>Volatility 25 Index</td>
+<td>M5</td>
+<td>3.72</td>
+<td>5.21 (1.4×)</td>
+<td>$5.21</td>
+<td><strong>9.12</strong></td>
+<td>$6.9</td>
+</tr>
+<tr>
+<td>Volatility 100 (1s) Index</td>
+<td>M1</td>
+<td>4.90</td>
+<td>5.39 (1.1×)</td>
+<td>$5.39</td>
+<td><strong>8.81</strong></td>
+<td>$13.7</td>
+</tr>
+<tr>
+<td>Volatility 10 Index</td>
+<td>M15</td>
+<td>4.60</td>
+<td>8.27 (1.8×)</td>
+<td>$8.27</td>
+<td><strong>5.74</strong></td>
+<td>$5.6</td>
+</tr>
+<tr>
+<td>Step Index</td>
+<td>M5</td>
+<td>2.88</td>
+<td>4.03 (1.4×)</td>
+<td><strong>$40.25</strong></td>
+<td><strong>1.18</strong></td>
+<td>$8.6</td>
+</tr>
+<tr>
+<td>XAUUSD</td>
+<td>M5</td>
+<td>3.11</td>
+<td>4.35 (1.4×)</td>
+<td><strong>$435.46</strong></td>
+<td><strong>0.109</strong></td>
+<td>$50</td>
+</tr>
+<tr>
+<td>EURUSD</td>
+<td>M15</td>
+<td>0.0006</td>
+<td>0.00110 (1.8×)</td>
+<td><strong>$109.43</strong></td>
+<td><strong>0.43</strong></td>
+<td>$46</td>
+</tr>
+</tbody>
+</table>
+<p>Read the two bold columns together: the <em>same</em> risk budget produces 0.271 lots
+of Volatility 75 and 0.109 lots of gold, because one lot of gold is worth 100×
+more per point. The app does this for you; what you must decide is the <strong>budget</strong>.</p>
+<p>Same table at <strong>5 %</strong> risk (your current setting): V75 <strong>1.805 lots</strong>, V100(1s)
+<strong>58.75</strong>, Step <strong>7.87</strong>, XAUUSD <strong>0.728</strong>. One 1R loss = <strong>$317</strong>.</p>
+<h2 id="72-the-three-dials-that-decide-whether-you-survive">7.2 The three dials that decide whether you survive</h2>
+<table>
+<thead>
+<tr>
+<th>Dial</th>
+<th>Setting</th>
+<th>What it really controls</th>
+<th>Safe range (demo → live)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Risk per trade</strong></td>
+<td><code>agent_o.risk_per_trade_pct</code> (Agent O) · <code>risk.risk_per_trade_pct</code> (other modes)</td>
+<td>the size of every loss</td>
+<td><strong>0.5–1.0 %</strong> demo · <strong>0.25–0.5 %</strong> live</td>
+</tr>
+<tr>
+<td><strong>Daily loss limit</strong></td>
+<td><code>risk.max_daily_loss_pct</code></td>
+<td>after this much loss today, Agent O stops opening trades</td>
+<td><strong>2–4 %</strong> — never above 5</td>
+</tr>
+<tr>
+<td><strong>Max open trades</strong></td>
+<td><code>agent_o.max_open</code></td>
+<td>how many simultaneous bets</td>
+<td><strong>2–3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The arithmetic to keep in your head:</p>
+<ul>
+<li><strong>Risk per trade × max open = maximum simultaneous exposure.</strong>
+  5 % × 10 = half your account on at the same time. 0.75 % × 3 = 2.25 %.</li>
+<li><strong>A losing streak of 5 is normal.</strong> Even with a 45 % win rate, 5 losses in a
+  row happens roughly every 25 trades. At 5 % risk that is <strong>−23 % of equity</strong>;
+  at 0.75 % it is <strong>−3.7 %</strong>.</li>
+<li>The daily loss limit is the only thing that stops a bad day from becoming a
+  bad month. It works <strong>only if it's set sensibly</strong> — see next.</li>
+</ul>
+<h2 id="73-audit-of-your-current-settings-read-this-today">7.3 Audit of your current settings (read this today)</h2>
+<p>These are the values your desk is running with right now (8771 instance,
+<code>data/settings.json</code>), with what they mean:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Your value</th>
+<th>Default / safe</th>
+<th>What it does to you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent_o.persona</code></td>
+<td><strong>scalper</strong></td>
+<td>intraday</td>
+<td>the hardest persona on synthetic indices (see 8.2)</td>
+</tr>
+<tr>
+<td><code>agent_o.risk_per_trade_pct</code></td>
+<td><strong>5.0 %</strong></td>
+<td>0.75 %</td>
+<td><strong>$317 per trade</strong> on $6 336 equity. 6.7× the default</td>
+</tr>
+<tr>
+<td><code>agent_o.max_open</code></td>
+<td><strong>10</strong></td>
+<td>3</td>
+<td>up to <strong>50 % of equity</strong> at risk simultaneously</td>
+</tr>
+<tr>
+<td><code>agent_o.max_trades_per_day</code></td>
+<td><strong>2000</strong></td>
+<td>25</td>
+<td>the daily cap is effectively disabled</td>
+</tr>
+<tr>
+<td><code>agent_o.max_trades_per_hour</code></td>
+<td>6</td>
+<td>6–8</td>
+<td>still the only rate limit in force</td>
+</tr>
+<tr>
+<td><code>agent_o.scan_interval</code></td>
+<td><strong>5 s</strong></td>
+<td>20–30 s</td>
+<td>~12× more scans → more LLM calls, more temptation</td>
+</tr>
+<tr>
+<td><code>agent_o.min_conviction</code></td>
+<td>62 (persona forces <strong>68</strong>)</td>
+<td>62–70</td>
+<td>fine</td>
+</tr>
+<tr>
+<td><code>agent_o.paper</code></td>
+<td><strong>false (LIVE orders)</strong></td>
+<td>true</td>
+<td>real orders on Deriv-Demo</td>
+</tr>
+<tr>
+<td><code>agent_o.mind</code> / <code>model</code></td>
+<td>fast / deepseek-flash</td>
+<td>fast</td>
+<td>fine for testing</td>
+</tr>
+<tr>
+<td><code>risk.risk_per_trade_pct</code></td>
+<td><strong>3 %</strong></td>
+<td>1 %</td>
+<td>Auto/Strategy/Grind risk 3 % per trade</td>
+</tr>
+<tr>
+<td><code>risk.max_daily_loss_pct</code></td>
+<td><strong>100 %</strong></td>
+<td>3 %</td>
+<td><strong>the daily loss guard can never fire</strong></td>
+</tr>
+<tr>
+<td><code>risk.max_drawdown_pct</code></td>
+<td><strong>100 %</strong></td>
+<td>8 %</td>
+<td>the drawdown halt can never fire</td>
+</tr>
+<tr>
+<td><code>risk.min_rr</code></td>
+<td>1.2</td>
+<td>1.5</td>
+<td>low — allows thin-R trades</td>
+</tr>
+<tr>
+<td><code>market.watchlist</code></td>
+<td><strong>26 symbols</strong></td>
+<td>6–10</td>
+<td>24 symbols per scan (cap) → API cost, diluted attention</td>
+</tr>
+<tr>
+<td><code>engine.paper</code></td>
+<td><strong>false</strong></td>
+<td>true</td>
+<td>Grind/Auto/Strategy also trade for real</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this configuration did today</strong> (from <code>data/trades.json</code>, 07:27 → 09:00):</p>
+<ul>
+<li><strong>27 closed real (broker) trades, net −$2 537, 26 % win rate, mean −0.24R</strong></li>
+<li>Agent O alone: 3 trades, −$498.96, mean −0.42R → triggered the governor</li>
+<li>median <code>risk_amount</code> per real trade <strong>$224.65</strong> (≈3.5 % of equity)</li>
+<li>the largest single risk taken: <strong>$741.35</strong></li>
+<li>balance <strong>$6 336.49</strong> — down from roughly $8 000 at the start of the day; the Grind engine was still running while this guide was being written</li>
+</ul>
+<p><strong>The lesson is not "the app is broken".</strong> The governor fired correctly, the
+daily guard could not fire because it was set to 100 %, and the size was chosen
+by you, not by the AI. A 5 % per-trade risk on a strategy whose real expectancy
+is still unknown is not a strategy — it is a coin-flip with an accelerated
+clock. <strong>Set the numbers in §7.4 before the next session.</strong></p>
+<h2 id="74-recommended-setting-blocks">7.4 Recommended setting blocks</h2>
+<h3 id="block-a-stage-1-learn-the-machine-paper">Block A — "Stage 1: learn the machine" (paper)</h3>
+<pre><code>Agent O:  persona = intraday     risk = 0.50 %   min conviction = 68
+          max open = 2           max trades/day = 8     max/hour = 2
+          scan = 30 s            mind = fast             temperature = 0.25
+          Execution = Paper      Auto-execute = on      AI reviews = on
+          close on invalidation = on
+Risk:     risk_per_trade_pct = 0.5   max_daily_loss_pct = 2.0
+          max_drawdown_pct = 6       max_open_trades = 2      min_rr = 1.8
+Watchlist: 6–8 symbols (Volatility 75, 25, 10, 100 (1s), XAUUSD)
+Engine:   engine.paper = true
+</code></pre>
+<h3 id="block-b-stage-2-demo-forward-test-real-orders-small-risk">Block B — "Stage 2: demo forward test" (real orders, small risk)</h3>
+<pre><code>Agent O:  persona = intraday or daytrader   risk = 0.75 %   min conviction = 65–68
+          max open = 3    max trades/day = 12   max/hour = 3   scan = 25 s
+          Execution = LIVE orders (broker)     mind = fast
+Risk:     risk_per_trade_pct = 0.75   max_daily_loss_pct = 3.0
+          max_drawdown_pct = 8        max_open_trades = 3      min_rr = 1.8
+</code></pre>
+<h3 id="block-c-stage-3-small-live-money-only-after-94">Block C — "Stage 3: small live money" (only after §9.4)</h3>
+<pre><code>Agent O:  persona = daytrader (or swing)   risk = 0.25–0.5 %   min conviction = 68
+          max open = 2    max trades/day = 5   scan = 45 s    mind = deep for swing
+Risk:     max_daily_loss_pct = 2.0    max_drawdown_pct = 6    max_open_trades = 2
+</code></pre>
+<p>You can apply these directly in the Agent O pane + ⚙︎ Settings, or by editing
+<code>data/settings.json</code> <strong>while the dashboard is stopped</strong> (it caches settings in
+memory; editing the file under a running instance does nothing — this is exactly
+why the 8770 instance is still running old values).</p>
+<h2 id="75-the-mathematics-of-making-a-lot-of-money">7.5 The mathematics of "making a lot of money"</h2>
+<p><strong>Expectancy in R</strong> is the only number that matters:</p>
+<pre><code>E = win_rate × avg_win_R − (1 − win_rate) × avg_loss_R
+</code></pre>
+<p>With a 2R target and 1R stops:</p>
+<table>
+<thead>
+<tr>
+<th>Win rate</th>
+<th>Expectancy</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 %</td>
+<td>−0.10R</td>
+<td>losing system</td>
+</tr>
+<tr>
+<td>33.3 %</td>
+<td><strong>0.00R</strong></td>
+<td>break-even before costs</td>
+</tr>
+<tr>
+<td>40 %</td>
+<td><strong>+0.20R</strong></td>
+<td>a genuinely good edge</td>
+</tr>
+<tr>
+<td>45 %</td>
+<td>+0.35R</td>
+<td>excellent, rare, usually means your stops are too tight</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>+0.50R</td>
+<td>almost certainly curve-fitted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What +0.20R does to the account</strong> at 0.75 % risk and 6 trades/day:</p>
+<pre><code>per trade   = 0.20R × 0.75 % = +0.15 % of equity
+per day     = 6 × 0.15 %      = +0.90 % of equity   (compounding)
+per month   = 20 trading days ≈ +19 % (before drawdowns, slippage, costs)
+</code></pre>
+<p>That is the <em>ceiling</em> of a good month if everything is real. Expect roughly
+half of it once slippage, spread, missed fills and human impatience are paid
+for — and expect <strong>−8 to −12 % drawdowns inside that month</strong> as normal. Nobody
+compounds 20 % a month forever; the realistic professional target is <strong>3–8 % a
+month</strong> with a maximum drawdown under 10 %.</p>
+<p><strong>How many trades until you know?</strong> With per-trade R volatility around 1R, the
+standard error of your mean R is <code>1/√n</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Trades</th>
+<th>Standard error on mean R</th>
+<th>What you can conclude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>±0.32R</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>30</td>
+<td>±0.18R</td>
+<td>smoke test only</td>
+</tr>
+<tr>
+<td>100</td>
+<td>±0.10R</td>
+<td>a +0.2R edge is barely distinguishable from luck</td>
+</tr>
+<tr>
+<td>300</td>
+<td>±0.06R</td>
+<td>you have a result</td>
+</tr>
+</tbody>
+</table>
+<p>So: <strong>judge nothing on 10 trades.</strong> The app's own diary is designed to get you
+to 100+ trades with the smallest possible tuition fee — that is why Stages 1 and
+2 exist and why Stage 1 is paper.</p>
+<hr />
+<h1 id="part-8-your-demo-account-honestly">Part 8 — Your demo account, honestly</h1>
+<h2 id="81-what-the-account-says-right-now">8.1 What the account says right now</h2>
+<p>From the live bridge and <code>data/trades.json</code> at 08:57, 18 Dec 2026
+(equity moves with the open positions — the balance and the closed-trade
+numbers are the stable ones):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account</td>
+<td>login <strong>5856944</strong>, server <strong>Deriv-Demo</strong> (from <code>credentials.env</code> and the bridge command line)</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td><strong>$6 336.49</strong> (equity was $5 985–$6 111 with the open trades floating)</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>1:1000</td>
+</tr>
+<tr>
+<td>Open positions</td>
+<td><strong>4</strong> (1 Agent O · 3 engine, one of them Grind still running on the 8771 instance)</td>
+</tr>
+<tr>
+<td>Closed trades today</td>
+<td><strong>38</strong> (27 real, 11 paper)</td>
+</tr>
+<tr>
+<td>Real (broker) closed</td>
+<td><strong>27 trades · 26 % win rate · net −$2 537 · mean −0.24R</strong></td>
+</tr>
+<tr>
+<td>Paper closed</td>
+<td>11 trades · 45 % win rate · net +$2 717</td>
+</tr>
+<tr>
+<td>Agent O (scalper)</td>
+<td>3 trades · 0 wins · <strong>−$498.96</strong> · mean −0.42R</td>
+</tr>
+<tr>
+<td>Governor state</td>
+<td><code>factor 0.5 · conviction +8 · streak 3 · 15 min pause</code></td>
+</tr>
+</tbody>
+</table>
+<p>The gap between the paper number (+$2 717) and the real number (−$2 537) is
+exactly why <strong>paper results are not results</strong>. The paper trades never faced a
+broker rejection, a real spread, or a real requote.</p>
+<h2 id="82-real-money-vs-paper-in-your-own-data">8.2 Real money vs paper in your own data</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Real (broker)</th>
+<th>Paper (simulated)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trades</td>
+<td>27</td>
+<td>11</td>
+</tr>
+<tr>
+<td>win rate</td>
+<td><strong>26 %</strong></td>
+<td>45 %</td>
+</tr>
+<tr>
+<td>net</td>
+<td><strong>−$2 537</strong></td>
+<td>+$2 717</td>
+</tr>
+<tr>
+<td>characteristics</td>
+<td>normal stops (broker minimum + ATR), some AI closes</td>
+<td>very tight stops (e.g. 0.98 on Volatility 10 Index), 2R targets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this tells you:</strong></p>
+<ol>
+<li>The mechanical modes at 3 % risk with <code>min_rr 1.2</code> on 24 symbols are <strong>not
+   profitable</strong> yet: 26 % win rate at ~1R average loss is a losing system.</li>
+<li>The paper trades look good because fills are free. Never make a decision from
+   paper P&amp;L alone.</li>
+<li>Agent O's three scalper trades all lost, <strong>but all three were closed by the AI
+   itself, early</strong> (−0.48R, −0.46R, −0.32R) rather than at full −1R. That is the
+   invalidation logic working: it lost 0.42R on average instead of 1.00R.
+   3 trades is not a sample. It is a signal that the Scalper persona on
+   Volatility 100 (1s) in a fast market is fighting noise.</li>
+</ol>
+<h2 id="83-what-the-ai-did-well">8.3 What the AI did well</h2>
+<ul>
+<li><strong>Refused to trade</strong>: 96 recorded decisions, the majority WAIT with specific
+  reasons ("price at 91–97 % of range, RSI 70+, Stoch 86–94, BB %B 86–99 %
+  across M1/M5/M15 — overextended").</li>
+<li><strong>Closed dead trades itself</strong> with written invalidations (see §1.8).</li>
+<li><strong>Respected the broker's geometry</strong>: stops widened to the broker minimum when
+  needed, trades refused when the minimum lot overshot the budget.</li>
+<li><strong>The risk governor adapted</strong> after three losses — exactly as designed.</li>
+</ul>
+<h2 id="84-three-defects-found-while-writing-this-guide">8.4 Three defects found while writing this guide</h2>
+<ol>
+<li><strong>R-multiple display bug in the legacy engine modes</strong> (not Agent O).
+   In <code>agents.py</code> the break-even move rewrites <code>sl</code> to ~entry; <code>r_now</code> is then
+   computed against the <em>new</em> stop, so a 2R win can be displayed as <strong>101.99R</strong>
+   and a small BE loss as −0.02R. The <strong>P&amp;L ($) is correct</strong>; the R column for
+   Auto/Strategy/Grind rows is not. Agent O's R is computed against the original
+   stop and is correct (for broker closes it is <code>pnl / risk_amount</code>).
+   <em>Workaround:</em> judge engine rows by $ P&L; fix is a one-line change (store the
+   initial stop as <code>sl0</code> and compute R against it) — worth doing.</li>
+<li><strong><code>account_type</code> from the MCP bridge says <code>"real"</code> on a demo account.</strong>
+   Never rely on it; verify in the MT5 window (§2.3).</li>
+<li><strong>Two dashboard instances share one <code>data/</code> folder</strong> and the launcher
+   silently uses the next free port. Run one instance (§2.4).</li>
+</ol>
+<p>None of these affects Agent O's execution safety (verified stops, verified
+closes). They affect how you <em>read</em> the numbers, which is why they are written
+here.</p>
+<hr />
+<h1 id="part-9-the-profitability-playbook">Part 9 — The profitability playbook</h1>
+<p>This is the part the hype never gives you: a sequence. Do it in order. Each
+stage has an <strong>exit condition</strong> — you do not advance until it is met.</p>
+<h2 id="91-stage-0-backtest-the-geometry-week-1">9.1 Stage 0 — Backtest the geometry (week 1)</h2>
+<p><strong>Goal:</strong> find out which (symbol, timeframe, R:R) combinations have a pulse,
+before any AI is involved.</p>
+<ol>
+<li>⚙︎ Settings → set risk block <strong>A</strong> (§7.4). Stop both dashboards except one.</li>
+<li>🧪 Backtest Lab, for each of Volatility 75, Volatility 25, Volatility 10,
+   Volatility 100 (1s), XAUUSD:
+   * run 1: LTF M5 / HTF M15, 1500 candles, min confidence 62, target RR 2.0
+   * run 2: LTF M15 / HTF H1, same settings
+   * run 3: the same with <em>Use my Strategy Mode text</em> ticked</li>
+<li>Write the results in a table: symbol, LTF/HTF, trades, win %, PF, expectancy
+   R, max DD.</li>
+<li><strong>Exit condition:</strong> you have 2–4 symbol/timeframe pairs with PF &gt; 1.2 and
+   ≥ 30 trades. Those become your <strong>watchlist for Stage 1</strong>. Everything else is
+   removed from the watchlist.</li>
+</ol>
+<h2 id="92-stage-1-paper-forward-test-weeks-12">9.2 Stage 1 — Paper forward test (weeks 1–2)</h2>
+<p><strong>Goal:</strong> learn to read the diary, test your mandate, at zero risk.</p>
+<ol>
+<li>Watchlist = the Stage 0 winners (≤ 6 symbols). Preset name: <code>Stage1</code>.</li>
+<li>🧠 Agent O: persona <strong>Intraday</strong>; risk <strong>0.5 %</strong>; min conviction <strong>68</strong>; max
+   open <strong>2</strong>; max trades/day <strong>8</strong>; scan <strong>30 s</strong>; mind <strong>fast</strong>;
+   <strong>Execution = Paper</strong>.</li>
+<li>Mandate = your strategy in the persona's timeframes (§4.5).</li>
+<li>Start Agent O. Let it run for <strong>2 full sessions</strong> (or 48 hours of synthetics).</li>
+<li>Each evening: write the daily numbers + read 10 diary rows.</li>
+<li><strong>Exit condition:</strong> ≥ 40 closed paper trades on the persona, and you can
+   explain, in one sentence, why each of the last 5 losing trades lost. If you
+   can't explain them, you don't yet know whether it's the strategy or the noise
+   → stay in Stage 1 and change one thing (mandate or persona or symbol).</li>
+</ol>
+<h2 id="93-stage-2-demo-real-fills-30-trades-per-persona-weeks-25">9.3 Stage 2 — Demo, real fills, 30 trades per persona (weeks 2–5)</h2>
+<p><strong>Goal:</strong> the only number that counts — real fills on Deriv-Demo.</p>
+<ol>
+<li>Apply risk block <strong>B</strong>; <strong>Execution = LIVE orders (broker)</strong>.</li>
+<li>Run <strong>one persona at a time</strong>, 30+ trades each, <strong>same watchlist and same
+   mandate</strong> for every persona (so you can compare personas honestly):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Trades needed</th>
+<th>What to watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🕐 Intraday</td>
+<td>30</td>
+<td>are 2R targets actually reached, or do time stops cut everything?</td>
+</tr>
+<tr>
+<td>📅 Day Trader</td>
+<td>20 (= 4–10 days)</td>
+<td>quality of the 2–5 daily decisions; H1/H4 consistency</td>
+</tr>
+<tr>
+<td>🌊 Swing Trader</td>
+<td>10 (= 2–4 weeks)</td>
+<td>needs overnight/weekend holding; check swap costs</td>
+</tr>
+<tr>
+<td>⚡ Scalper</td>
+<td>30</td>
+<td><strong>spread ÷ ATR on the entry TF</strong>. If it's &gt; 0.2 on your symbols, the scalper cannot win — remove it from the plan</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Between personas: keep the <strong>same</strong> risk so the R-multiples are comparable.</li>
+<li>Track <strong>expectancy in R</strong> and <strong>average MAE</strong> (how far a trade went against
+   you before working).</li>
+<li><strong>Exit condition:</strong> at least one persona with <strong>≥ 30 real trades and mean
+   R &gt; +0.05 after costs</strong>. That is the minimum evidence of an edge. If no
+   persona gets there after 100 total trades, <strong>change the mandate, not the
+   risk</strong> (and re-run Stage 0).</li>
+</ol>
+<h2 id="94-stage-3-small-live">9.4 Stage 3 — Small live</h2>
+<p><strong>Goal:</strong> pay tuition in cents, not dollars.</p>
+<ol>
+<li><strong>Live account money you can afford to lose entirely.</strong></li>
+<li>Risk block <strong>C</strong>: 0.25 % per trade, max open 2, max/day 5, daily loss limit
+   2 %, max drawdown 6 %.</li>
+<li>One persona (the Stage 2 winner), one watchlist (≤ 4 symbols), one mandate.</li>
+<li>Run <strong>30 trades</strong> and compare your live mean R with your demo mean R. Anyone
+   who trades both will tell you: live is worse — by 20–50 %. If the edge
+   survives that haircut, you have something.</li>
+<li><strong>Never</strong> increase risk after winning streak. Increase risk only after
+   100+ live trades with positive expectancy — and never above 1 %.</li>
+</ol>
+<h2 id="95-the-scaling-ladder">9.5 The scaling ladder</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Risk/trade</th>
+<th>Total open risk</th>
+<th>Advance when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Paper</td>
+<td>0.5 %</td>
+<td>≤ 1 %</td>
+<td>40 trades, diary understood</td>
+</tr>
+<tr>
+<td>2 Demo</td>
+<td>0.75 %</td>
+<td>≤ 2.25 %</td>
+<td>≥ 30 real demo trades, mean R &gt; 0</td>
+</tr>
+<tr>
+<td>3 Live small</td>
+<td>0.25 %</td>
+<td>≤ 0.5 %</td>
+<td>30 live trades, mean R &gt; 0</td>
+</tr>
+<tr>
+<td>4 Live standard</td>
+<td>0.5 %</td>
+<td>≤ 1.5 %</td>
+<td>100 live trades, mean R &gt; 0, max DD &lt; 10 %</td>
+</tr>
+<tr>
+<td>5 Live max</td>
+<td>1.0 %</td>
+<td>≤ 3 %</td>
+<td>300 live trades, mean R ≥ +0.10, max DD &lt; 12 %</td>
+</tr>
+</tbody>
+</table>
+<p>Rule that has saved every survivor: <strong>the risk % goes up only when the trade
+count goes up</strong>, never because the last trade won.</p>
+<h2 id="96-the-drawdown-protocol">9.6 The drawdown protocol</h2>
+<p>Written in advance so you don't have to think when it happens:</p>
+<table>
+<thead>
+<tr>
+<th>Equity drawdown</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−3 %</td>
+<td>do nothing — normal noise</td>
+</tr>
+<tr>
+<td>−6 %</td>
+<td>cut <code>risk_per_trade_pct</code> in half; read the last 20 trades' diary</td>
+</tr>
+<tr>
+<td>−10 %</td>
+<td><strong>stop Agent O.</strong> Paper only until you can name the cause (mandate / symbol / regime)</td>
+</tr>
+<tr>
+<td>−15 %</td>
+<td>stop entirely. Re-run Stage 0 backtests. The system as configured has no edge</td>
+</tr>
+</tbody>
+</table>
+<p>The governor will do part of this automatically (risk ×0.5 after 3 losses,
+15-minute pause). It cannot know your account-level drawdown — that's your job.</p>
+<h2 id="97-the-pre-session-checklist">9.7 The pre-session checklist</h2>
+<p>Print it. Tick it.</p>
+<pre><code>[ ] MT5 running, logged in to the DERIV-DEMO account (verify in the window title)
+[ ] ONE dashboard running (lsof -nP -iTCP:8770-8780 -sTCP:LISTEN | grep Python)
+[ ] /api/health → &quot;connected&quot;: true, &quot;mode&quot;: &quot;mcp&quot;
+[ ] Watchlist ≤ 8 symbols, preset loaded
+[ ] Persona chosen and its timeframes match the mandate
+[ ] risk per trade ≤ 1 %   |   daily loss limit 2–4 %   |   max open ≤ 3
+[ ] Execution = Paper (Stage 1) or LIVE on demo (Stage 2)
+[ ] Mandate written, ends with a WAIT rule
+[ ] ⚙︎ Settings → ⚡ Test connection → OK
+[ ] Today's equity written in the log file (data/daily_equity.txt)
+</code></pre>
+<h2 id="98-what-profitable-will-look-like-in-the-numbers">9.8 What "profitable" will look like in the numbers</h2>
+<p>After a month of Stage 2, a working setup looks like this:</p>
+<pre><code>trades            120–200  (Intraday, 8 symbols, 2 sessions/day)
+win rate          38–46 %
+avg win           1.6–2.1R
+avg loss          −0.9 to −1.1R   (AI closes some early → slightly better than −1R)
+expectancy        +0.10 to +0.30R
+profit factor     1.2–1.5
+max drawdown      6–12 % of equity
+net               +3 % to +10 % of equity per month at 0.75 % risk
+</code></pre>
+<p>Anything much better than that in a first month is almost certainly luck (or a
+sample of 12 trades). Anything worse than <strong>expectancy −0.05R</strong> over 100+ trades
+is a system that does not work as configured — and the fix is to change the
+mandate/symbol/persona, not to double the risk.</p>
+<hr />
+<h1 id="part-10-automation-api-reference">Part 10 — Automation &amp; API reference</h1>
+<p>The dashboard is a thin client over a local HTTP API. Everything you can click
+you can script.</p>
+<p><strong>GET</strong></p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/health</code></td>
+<td><code>{ok, uptime, connected, mode, catalog, agent_o}</code></td>
+</tr>
+<tr>
+<td><code>/api/state</code></td>
+<td>the whole desk: account, positions, trades, engine, agent_o, settings, catalog meta</td>
+</tr>
+<tr>
+<td><code>/api/stream</code></td>
+<td>SSE event stream (what Live Activity shows)</td>
+</tr>
+<tr>
+<td><code>/api/candles?symbol=…&amp;tf=M5&amp;count=180</code></td>
+<td>candles + contract spec</td>
+</tr>
+<tr>
+<td><code>/api/quote?symbol=…</code></td>
+<td>bid/ask</td>
+</tr>
+<tr>
+<td><code>/api/broker/symbols?q=volatility&amp;cat=volatility&amp;limit=200</code></td>
+<td>catalogue search</td>
+</tr>
+<tr>
+<td><code>/api/watchlist</code></td>
+<td>current watchlist + presets + meta</td>
+</tr>
+<tr>
+<td><code>/api/agent_o/state</code></td>
+<td>Agent O snapshot (config, personas, stats, positions, diary, market read, governor)</td>
+</tr>
+<tr>
+<td><code>/api/journal?n=200</code> · <code>/api/llm/providers</code></td>
+<td>journal lines · provider metadata</td>
+</tr>
+</tbody>
+</table>
+<p><strong>POST</strong> (JSON body)</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Body</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/connect</code></td>
+<td><code>{login, password, server, mode}</code></td>
+<td>connect MT5</td>
+</tr>
+<tr>
+<td><code>/api/disconnect</code></td>
+<td>—</td>
+<td>disconnect</td>
+</tr>
+<tr>
+<td><code>/api/settings</code></td>
+<td>partial settings object</td>
+<td>patch settings</td>
+</tr>
+<tr>
+<td><code>/api/engine/start</code></td>
+<td><code>{mode: "auto"\|"strategy"\|"grind"\|"agent_o"}</code></td>
+<td>start a mode</td>
+</tr>
+<tr>
+<td><code>/api/engine/stop</code></td>
+<td>—</td>
+<td>stop the engine</td>
+</tr>
+<tr>
+<td><code>/api/engine/scan</code></td>
+<td><code>{mode}</code></td>
+<td>one scan now</td>
+</tr>
+<tr>
+<td><code>/api/engine/approve</code> · <code>/api/engine/reject</code></td>
+<td><code>{index}</code></td>
+<td>manual approval flow</td>
+</tr>
+<tr>
+<td><code>/api/backtest</code></td>
+<td><code>{symbol, ltf, htf, candles, min_confidence, tp_rr, strategy_text?}</code></td>
+<td>run a backtest (saves the report in <code>data/backtests/</code>)</td>
+</tr>
+<tr>
+<td><code>/api/strategy/parse</code></td>
+<td><code>{text, use_llm}</code></td>
+<td>parse your strategy</td>
+</tr>
+<tr>
+<td><code>/api/llm/test</code> · <code>/api/llm/models</code></td>
+<td><code>{provider, api_key, model, base_url}</code></td>
+<td>test / list models</td>
+</tr>
+<tr>
+<td><code>/api/close</code></td>
+<td><code>{trade_id}</code></td>
+<td>close a trade</td>
+</tr>
+<tr>
+<td><code>/api/watchlist/add</code></td>
+<td><code>{symbol}</code> or <code>{symbols: [...]}</code></td>
+<td>add (strict validation)</td>
+</tr>
+<tr>
+<td><code>/api/watchlist/remove</code></td>
+<td><code>{symbol}</code></td>
+<td>remove</td>
+</tr>
+<tr>
+<td><code>/api/watchlist/group</code></td>
+<td><code>{cat, limit}</code></td>
+<td>add top-N of a class</td>
+</tr>
+<tr>
+<td><code>/api/watchlist/clear</code></td>
+<td>—</td>
+<td>empty the list</td>
+</tr>
+<tr>
+<td><code>/api/watchlist/preset</code></td>
+<td><code>{action: "save"\|"load"\|"delete", name, symbols}</code></td>
+<td>presets</td>
+</tr>
+<tr>
+<td><code>/api/broker/sync</code></td>
+<td>—</td>
+<td>re-read symbols + specs from MT5</td>
+</tr>
+<tr>
+<td><code>/api/agent_o/start</code> · <code>/api/agent_o/stop</code></td>
+<td>—</td>
+<td>arm / disarm Agent O</td>
+</tr>
+<tr>
+<td><code>/api/agent_o/persona</code></td>
+<td><code>{persona: "scalper"\|"intraday"\|"daytrader"\|"swing"}</code></td>
+<td>switch persona</td>
+</tr>
+<tr>
+<td><code>/api/agent_o/scan</code> · <code>/api/agent_o/review</code></td>
+<td>—</td>
+<td>force a scan / force an AI review</td>
+</tr>
+<tr>
+<td><code>/api/agent_o/close</code></td>
+<td><code>{trade_id}</code></td>
+<td>close an Agent O trade</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<pre><code class="language-bash">BASE=http://127.0.0.1:8770
+
+# is the desk alive and connected?
+curl -s $BASE/api/health
+
+# switch to paper, 0.5 % risk, 2 open trades, scan every 30 s
+curl -s -X POST $BASE/api/settings -H 'Content-Type: application/json' -d '{
+  &quot;agent_o&quot;: {&quot;paper&quot;: true, &quot;risk_per_trade_pct&quot;: 0.5, &quot;max_open&quot;: 2,
+              &quot;scan_interval&quot;: 30, &quot;min_conviction&quot;: 68, &quot;max_trades_per_day&quot;: 8},
+  &quot;risk&quot;: {&quot;max_daily_loss_pct&quot;: 2.0, &quot;max_drawdown_pct&quot;: 6.0,
+           &quot;risk_per_trade_pct&quot;: 0.5, &quot;min_rr&quot;: 1.8}
+}'
+
+# add symbols, save a preset
+curl -s -X POST $BASE/api/watchlist/add  -H 'Content-Type: application/json' -d '{&quot;symbol&quot;:&quot;Volatility 75 Index&quot;}'
+curl -s -X POST $BASE/api/watchlist/preset -H 'Content-Type: application/json' -d '{&quot;action&quot;:&quot;save&quot;,&quot;name&quot;:&quot;Stage1&quot;}'
+
+# pick the Intraday persona, arm Agent O
+curl -s -X POST $BASE/api/agent_o/persona -H 'Content-Type: application/json' -d '{&quot;persona&quot;:&quot;intraday&quot;}'
+curl -s -X POST $BASE/api/agent_o/start
+
+# look at the last decisions
+curl -s $BASE/api/agent_o/state | python3 -c &quot;import sys,json; d=json.load(sys.stdin)['agent_o']; [print(x.get('symbol'), x.get('decision'), x.get('conviction'), (x.get('reason') or '')[:90]) for x in d.get('decisions',[])[:10]]&quot;
+
+# stop everything
+curl -s -X POST $BASE/api/agent_o/stop
+curl -s -X POST $BASE/api/engine/stop
+</code></pre>
+<p><strong>Scheduling</strong> — with the desk running headless (<code>--no-browser</code>), use <code>launchd</code>,
+<code>cron</code> or the ARIA scheduler to start/stop Agent O around sessions, e.g. only
+during London/NY. Example cron lines (macOS: <code>crontab -e</code>):</p>
+<pre><code class="language-cron"># arm Agent O at 07:05 on weekdays, disarm at 20:00
+5 7 * * 1-5  curl -s -X POST http://127.0.0.1:8770/api/agent_o/start
+0 20 * * 1-5 curl -s -X POST http://127.0.0.1:8770/api/agent_o/stop
+</code></pre>
+<hr />
+<h1 id="part-11-tests-verification">Part 11 — Tests &amp; verification</h1>
+<p>The repo ships 44 offline unit tests plus two live helpers. Run them after any
+change, and after a crash:</p>
+<pre><code class="language-bash">cd &quot;/Users/aacellular/Downloads/AYT ATM&quot;
+python3 -m unittest discover -s tests -v            # 44 tests, no broker needed
+AYTATM_LIVE=1 python3 -m unittest discover -s tests -v   # + live broker test
+
+python3 tests/smoke_agent_o.py &quot;Volatility 75 Index&quot; scalper             # watch the AI think (no order)
+python3 tests/smoke_agent_o.py &quot;Volatility 75 Index&quot; scalper --execute   # …and send it
+python3 tests/live_lifecycle.py &quot;Volatility 75 Index&quot; intraday           # order → review → close
+</code></pre>
+<p>What is covered by the offline suite: broker-spec sizing and geometry (including
+the real Deriv rows: Volatility 100 (1s) min lot 1.0, Step Index $10/point,
+Volatility 75 min stop 107.7), validation refusals, the governor, watchlist
+management and presets, strategy parsing and the rules gate, backtest
+accounting, settings deep-merge (including preset deletion).</p>
+<p><code>tests/live_lifecycle.py</code> is the end-to-end proof: it places a real order on the
+connected account, verifies the SL/TP on the broker position, runs an AI review,
+closes it and verifies the position is gone.</p>
+<hr />
+<h1 id="part-12-troubleshooting">Part 12 — Troubleshooting</h1>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connected: false</code></td>
+<td>MT5 not running / not logged in / bridge down</td>
+<td>open MT5, log in, ⚙︎ Settings → Reconnect; check <code>pgrep -fl metatrader_mcp</code></td>
+</tr>
+<tr>
+<td>Dashboard opens on 8771 instead of 8770</td>
+<td>another instance holds the port</td>
+<td><code>lsof -nP -iTCP:8770 -sTCP:LISTEN</code> → kill the old one (§2.4)</td>
+</tr>
+<tr>
+<td>Settings edits do nothing</td>
+<td>you edited <code>data/settings.json</code> under a running instance</td>
+<td>edit via the UI, or stop → edit → start</td>
+</tr>
+<tr>
+<td><code>Invalid volume</code></td>
+<td>computed size below the broker's min lot</td>
+<td>the app refuses and tells you; pick a symbol with a smaller min lot or a bigger account</td>
+</tr>
+<tr>
+<td><code>Invalid stops</code></td>
+<td>stop inside the broker minimum</td>
+<td>Agent O widens automatically; if it still fails it closes the trade</td>
+</tr>
+<tr>
+<td>Broker rejects a symbol</td>
+<td>not in MT5 Market Watch</td>
+<td>⟳ Sync broker, or add it in MT5</td>
+</tr>
+<tr>
+<td>Agent O only says WAIT</td>
+<td>conviction bar, or genuinely no setup</td>
+<td>read the diary reasons; lower <code>min_conviction</code> a little (not below 60) or use a faster persona</td>
+</tr>
+<tr>
+<td>Agent O says <code>no LLM reply</code></td>
+<td>API key/quota/timeout</td>
+<td>⚙︎ Settings → Test connection; the quant brain covers while it's down</td>
+</tr>
+<tr>
+<td><code>stop … wider than the {persona} limit</code></td>
+<td>the model proposed a huge stop</td>
+<td>drop that symbol from the watchlist or use a higher-timeframe persona</td>
+</tr>
+<tr>
+<td><code>daily loss limit hit</code></td>
+<td>cap reached</td>
+<td>wait for tomorrow, or investigate why (don't raise the cap)</td>
+</tr>
+<tr>
+<td><code>risk governor pause</code></td>
+<td>3 losses in a row</td>
+<td>let it pause 15 min — that's the design</td>
+</tr>
+<tr>
+<td>Paper P&amp;L looks amazing</td>
+<td>paper has no spread/requote</td>
+<td>judge on real orders only (§8.2)</td>
+</tr>
+<tr>
+<td>R column shows 101R on engine trades</td>
+<td>known cosmetic bug (§8.4)</td>
+<td>judge engine rows by $</td>
+</tr>
+<tr>
+<td>No positions appear in MT5 after a "success"</td>
+<td>MCP reports success on rejected requests</td>
+<td>fixed in 2.0: the desk re-reads positions; check <code>data/journal.jsonl</code> for the broker message</td>
+</tr>
+<tr>
+<td>The app is slow</td>
+<td>24-symbol watchlist, MCP calls are serial</td>
+<td>cut the watchlist to ≤ 10, raise <code>scan_interval</code></td>
+</tr>
+<tr>
+<td>Everything is fuzzy, nothing makes sense</td>
+<td>you have two instances writing one <code>data/</code> folder</td>
+<td>§2.4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="part-13-glossary">Part 13 — Glossary</h1>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agent O</strong></td>
+<td>the LLM trader: personas, chart read, decision contract, execution, management</td>
+</tr>
+<tr>
+<td><strong>Persona</strong></td>
+<td>a complete trading plan (timeframes, risk, stops, targets, caps, cadence)</td>
+</tr>
+<tr>
+<td><strong>Mandate</strong></td>
+<td>your strategy text that Agent O must follow</td>
+</tr>
+<tr>
+<td><strong>House rule</strong></td>
+<td>a hard validation in <code>AGENT_O.validate()</code> the model cannot bypass</td>
+</tr>
+<tr>
+<td><strong>Guard</strong></td>
+<td>a portfolio-level block in <code>AGENT_O.guard()</code> (caps, daily loss, pause)</td>
+</tr>
+<tr>
+<td><strong>Governor</strong></td>
+<td>adaptive risk based on Agent O's own last 10 trades</td>
+</tr>
+<tr>
+<td><strong>Brain</strong></td>
+<td>LLM or quant ensemble</td>
+</tr>
+<tr>
+<td><strong>Mind</strong></td>
+<td>fast (reasoning off) or deep (chain-of-thought)</td>
+</tr>
+<tr>
+<td><strong>Chart read</strong></td>
+<td>the multi-timeframe structured brief the model receives</td>
+</tr>
+<tr>
+<td><strong>ATR</strong></td>
+<td>average true range — the volatility ruler everything is measured in</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>one unit of risk: distance from entry to stop. +2R = you made twice what you risked</td>
+</tr>
+<tr>
+<td><strong>Expectancy</strong></td>
+<td>average R per trade — the only measure of edge</td>
+</tr>
+<tr>
+<td><strong>PF</strong></td>
+<td>profit factor: gross wins ÷ gross losses</td>
+</tr>
+<tr>
+<td><strong>Spec</strong></td>
+<td>the broker's contract specification (lot step/min/max, value per unit, min stop, digits, spread)</td>
+</tr>
+<tr>
+<td><strong>value_per_unit</strong></td>
+<td>$ gained/lost per 1.0 price move per 1 lot (Step Index ≈ 10, EURUSD ≈ 100 039)</td>
+</tr>
+<tr>
+<td><strong>min stop</strong></td>
+<td>broker's minimum SL/TP distance in price units</td>
+</tr>
+<tr>
+<td><strong>Quant brain</strong></td>
+<td>the six mechanical engines voting</td>
+</tr>
+<tr>
+<td><strong>Governor pause</strong></td>
+<td>15-minute cool-off after 3 consecutive losses</td>
+</tr>
+<tr>
+<td><strong>Paper</strong></td>
+<td>simulated fills, no broker</td>
+</tr>
+<tr>
+<td><strong>Stage 0–3</strong></td>
+<td>the four-phase adoption plan in Part 9</td>
+</tr>
+<tr>
+<td><strong>BOS / CHoCH</strong></td>
+<td>break of structure / change of character — market-structure events</td>
+</tr>
+<tr>
+<td><strong>FVG / OB</strong></td>
+<td>fair-value gap / order block — price inefficiency zones</td>
+</tr>
+<tr>
+<td><strong>Sweep</strong></td>
+<td>wick through a prior swing that closes back inside (stop hunt)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="appendix-a-settingsjson-reference">Appendix A — settings.json reference</h1>
+<p>Top-level keys with their code defaults (<code>aytalgo/config.py</code>). Remember: the
+running instance holds these in memory — change them via the UI or restart.</p>
+<pre><code>mt5        mode(auto|mcp|direct|sim), login, password, server, terminal_path, mcp_command, connected
+llm        enabled, provider, model, api_key, base_url, temperature(0.2), max_tokens(900), timeout(60),
+           providers{name:{api_key, model, base_url}}
+market     watchlist[], presets{name:[symbols]}, max_scan_symbols(24), htf(M15), ltf(M1),
+           candles_htf(300), candles_ltf(180), min_confidence(62), max_spread_atr(0.35),
+           min_atr_pct(0.02), sessions[any], asset_classes[any]
+risk       risk_per_trade_pct(1.0), max_daily_loss_pct(3.0), max_drawdown_pct(8.0), max_open_trades(3),
+           max_positions_per_symbol(1), min_rr(1.5), breakeven_at_r(1.0), partial_tp_pct(0),
+           max_spread_multiple(0.45), margin_buffer_pct(25.0), leverage_cap(0)
+strategy   engine(auto|custom), active[6 engines], custom_text, custom_rules{}, interpretation,
+           entry_tf(M1), confirm_tf(M15)
+grind      enabled, profit_target_usd(50), profit_target_pct(0), aggression(5), risk_per_trade_pct(1.5),
+           max_trades_per_minute(1), max_trades_per_hour(6), max_trades_per_day(20), max_concurrent(4),
+           compound(true), trail_to_breakeven(true), time_stop_minutes(45), stop_on_target(true),
+           daily_loss_limit_pct(5.0)
+agent_o    persona(scalper), enabled, auto_execute(true), brain(llm|quant), mind(fast|deep), model,
+           temperature(0.25), max_tokens(1100), min_conviction(62), risk_per_trade_pct(0.75),
+           max_open(3), max_trades_per_day(25), max_trades_per_hour(8), max_llm_calls_per_min(10),
+           scan_interval(20), manage_interval(6), review_open_positions(true),
+           close_on_invalidation(true), paper(true), use_watchlist(true), symbols[],
+           persona_overrides{}, mandate, last_thought, last_decision_at
+engine     mode(idle|auto|strategy|grind|agent_o), paper(true), scan_interval(12), manage_interval(5),
+           auto_execute(true), max_signals_per_scan(2)
+ui         port(8770), open_browser(true)
+</code></pre>
+<p>Your current (non-default) values are listed in §7.3.</p>
+<hr />
+<h1 id="appendix-b-file-map">Appendix B — File map</h1>
+<pre><code>AYT ATM/
+├── AYT_ATM.py                  launcher (server + browser / --webview / --no-browser / --backend)
+├── app.py                      same launcher under its old name
+├── run.command · run.bat       double-click launchers
+├── README.md                   technical README
+├── docs/
+│   ├── TUTORIAL.md             ← this document
+│   ├── TUTORIAL.html           this document, styled (open in a browser)
+│   ├── agent_o_live.png · agent_o_ready.png · watchlist_manager.png
+├── aytalgo/
+│   ├── config.py               settings, secrets (chmod 600), journal
+│   ├── symbols.py              broker catalogue, watchlist, presets, spec sync
+│   ├── mt5link.py              MCP / direct / simulator link, spec-aware orders, verification
+│   ├── risk.py                 sizing from spec, geometry, guard rails, daily tracker
+│   ├── agento.py               AGENT O (personas, chart read, LLM, validation, execution, management)
+│   ├── agents.py               Researcher / Analyst / Risk Manager / Supervisor
+│   ├── strategies.py           6 engines + strategy parser + rules gate
+│   ├── indicators.py           indicators + structure (BOS/CHoCH, S/R, FVG, OB, sweeps …)
+│   ├── llm.py                  16-provider router
+│   ├── engine.py               orchestration (auto / strategy / grind / agent_o)
+│   ├── server.py               HTTP + SSE API
+│   ├── store.py                trade store + event bus
+│   ├── backtest.py             backtest lab
+│   ├── data/broker_catalog.json   730 broker symbols with specs (shipped copy)
+│   └── web/                    index.html · app.js · watchlist.js · agent_o.js · styles.css
+├── tools/mt5_specs_dump.py     runs inside the MT5 Wine bottle → live contract specs
+├── tests/                      test_aytatm.py (44 tests) · smoke_agent_o.py · live_lifecycle.py
+├── data/
+│   ├── settings.json           your settings (chmod 600)
+│   ├── trades.json             every trade
+│   ├── agent_o_decisions.jsonl every AI decision incl. WAITs
+│   ├── journal.jsonl · agent_activity.jsonl
+│   ├── broker_catalog.json     runtime catalogue (after ⟳ Sync broker)
+│   └── test_runs/              evidence of development test trades
+└── logs/                       app.log · http.log
+</code></pre>
+<hr />
+<h1 id="appendix-c-copy-paste-recipes">Appendix C — Copy-paste recipes</h1>
+<p><strong>Check the desk is healthy, in one line</strong></p>
+<pre><code class="language-bash">curl -s http://127.0.0.1:8770/api/health | python3 -m json.tool
+</code></pre>
+<p><strong>Show the last 10 AI decisions in plain text</strong></p>
+<pre><code class="language-bash">cd &quot;/Users/aacellular/Downloads/AYT ATM&quot; &amp;&amp; tail -n 10 data/agent_o_decisions.jsonl | python3 -c &quot;
+import sys, json
+for l in sys.stdin:
+    r = json.loads(l)
+    print(f\&quot;{r.get('time','')[-8:]:&gt;8} {r.get('symbol','')[:24]:24s} {r.get('decision',''):4s} c={r.get('conviction',0):&gt;5} #{r.get('source','')[:4]} {(r.get('reason') or '')[:80]}\&quot;)&quot;
+</code></pre>
+<p><strong>Real vs paper P&amp;L summary</strong> — the snippet in §1.10.</p>
+<p><strong>Switch to paper mode and safe risk immediately (API)</strong></p>
+<pre><code class="language-bash">B=http://127.0.0.1:8770
+curl -s -X POST $B/api/agent_o/stop
+curl -s -X POST $B/api/engine/stop
+curl -s -X POST $B/api/settings -H 'Content-Type: application/json' -d '{
+ &quot;agent_o&quot;:{&quot;paper&quot;:true,&quot;risk_per_trade_pct&quot;:0.5,&quot;max_open&quot;:2,&quot;max_trades_per_day&quot;:8,
+            &quot;max_trades_per_hour&quot;:2,&quot;scan_interval&quot;:30,&quot;min_conviction&quot;:68},
+ &quot;risk&quot;:{&quot;risk_per_trade_pct&quot;:0.5,&quot;max_daily_loss_pct&quot;:2.0,&quot;max_drawdown_pct&quot;:6.0,&quot;max_open_trades&quot;:2,&quot;min_rr&quot;:1.8},
+ &quot;engine&quot;:{&quot;paper&quot;:true}}'
+</code></pre>
+<p><strong>Trim the watchlist to 6 symbols and save it as "Stage1"</strong></p>
+<pre><code class="language-bash">B=http://127.0.0.1:8770
+curl -s -X POST $B/api/watchlist/clear
+for s in &quot;Volatility 75 Index&quot; &quot;Volatility 25 Index&quot; &quot;Volatility 10 Index&quot; \
+         &quot;Volatility 100 (1s) Index&quot; &quot;XAUUSD&quot; &quot;Volatility 30 Index&quot;; do
+  curl -s -X POST $B/api/watchlist/add -H 'Content-Type: application/json' -d &quot;{\&quot;symbol\&quot;:\&quot;$s\&quot;}&quot; &gt;/dev/null
+done
+curl -s -X POST $B/api/watchlist/preset -H 'Content-Type: application/json' -d '{&quot;action&quot;:&quot;save&quot;,&quot;name&quot;:&quot;Stage1&quot;}'
+curl -s $B/api/watchlist
+</code></pre>
+<blockquote>
+<p>⚠️ <code>/api/watchlist/clear</code> empties the list before adding — this is deliberate,
+so do it when the engine is stopped.</p>
+</blockquote>
+<p><strong>Run a backtest from the shell</strong></p>
+<pre><code class="language-bash">curl -s -X POST http://127.0.0.1:8770/api/backtest -H 'Content-Type: application/json' \
+  -d '{&quot;symbol&quot;:&quot;Volatility 75 Index&quot;,&quot;ltf&quot;:&quot;M5&quot;,&quot;htf&quot;:&quot;M15&quot;,&quot;candles&quot;:1500,
+       &quot;min_confidence&quot;:62,&quot;tp_rr&quot;:2.0}' \
+  | python3 -c &quot;import sys,json;d=json.load(sys.stdin);print({k:d.get(k) for k in ('ok','return_pct','win_rate','profit_factor','expectancy_r','max_drawdown_pct','trades','sharpe','elapsed_s')})&quot;
+
+# with your Strategy Mode text applied (the UI sends the textarea content as strategy_text):
+#   ... -d '{&quot;symbol&quot;:&quot;Volatility 75 Index&quot;,&quot;ltf&quot;:&quot;M5&quot;,&quot;htf&quot;:&quot;M15&quot;,&quot;candles&quot;:1500,
+#            &quot;min_confidence&quot;:62,&quot;tp_rr&quot;:2.0,&quot;strategy_text&quot;:&quot;I trade pullbacks ... &quot;}'
+</code></pre>
+<p><strong>Daily log line (append to <code>data/daily_equity.txt</code>)</strong></p>
+<pre><code class="language-bash">cd &quot;/Users/aacellular/Downloads/AYT ATM&quot; &amp;&amp; python3 - &lt;&lt;'PY' | tee -a data/daily_equity.txt
+import json, time, urllib.request
+s = json.load(urllib.request.urlopen(&quot;http://127.0.0.1:8770/api/state&quot;, timeout=10))
+acc = s.get(&quot;account&quot;) or {}
+ao = s.get(&quot;agent_o&quot;) or {}
+st = ao.get(&quot;stats&quot;) or {}
+print(f&quot;{time.strftime('%Y-%m-%d %H:%M')}  equity={acc.get('equity')}  &quot;
+      f&quot;ao_trades={st.get('trades')}  ao_net={st.get('net_pnl')}  ao_avgR={st.get('avg_r')}  &quot;
+      f&quot;governor={st.get('governor', {}).get('note', '') if isinstance(st.get('governor'), dict) else (ao.get('governor') or {}).get('note','')}&quot;)
+PY
+</code></pre>
+<hr />
+<h1 id="appendix-d-hard-limits-of-this-system">Appendix D — Hard limits of this system</h1>
+<p>Knowing what a tool cannot do is half of using it well.</p>
+<ol>
+<li><strong>No guarantee of profit.</strong> The LLM's judgement is probabilistic; the house
+   rules bound the damage, they do not create an edge.</li>
+<li><strong>The AI only sees what the brief contains.</strong> Three timeframes per persona and
+   30 raw candles. A mandate written in timeframes the persona does not read is
+   partially invisible to the model (see §4.5).</li>
+<li><strong>The AI cannot see news, sentiment, economic calendars, or other traders.</strong>
+   It sees price structure and indicators. On scheduled news, forex and gold can
+   jump through stops — that risk is yours to manage (don't run Agent O through
+   NFP/CPI if you care).</li>
+<li><strong>MT5 is on Wine.</strong> If the terminal crashes or logs out, the desk loses its
+   eyes. <code>data/trades.json</code> still has the open positions and their broker ids; the
+   manager re-attaches when the link returns.</li>
+<li><strong>The MCP bridge can lie.</strong> Success on a rejected order — already handled by
+   verification everywhere, but never add a new code path that trusts it.</li>
+<li><strong>Paper mode is not a simulator of reality.</strong> No spread, no slippage, no
+   requotes, no partial fills. Real orders are the only evidence.</li>
+<li><strong>Backtests are the mechanical engines only</strong> — not the LLM — and they assume
+   the stop wins when both stop and target are hit in one candle. Real results
+   are worse than a good backtest.</li>
+<li><strong>Synthetic indices are simulated instruments</strong> offered by the broker with a
+   spread cost. They are the only "market" the LLM sees 24/7 — but they are
+   still a house game with a house edge in the spread.</li>
+<li><strong>Two dashboard instances share one data folder</strong> and corrupt each other's
+   view. One at a time.</li>
+<li><strong>The R-multiple column on legacy engine trades is wrong</strong> (see §8.4).
+    Trust $ P&amp;L there; trust Agent O's R.</li>
+</ol>
+<hr />
+<p><em>End of manual — AYT ATM 2.0 · generated 18 Dec 2026 from the live build in
+<code>/Users/aacellular/Downloads/AYT ATM</code>.</em></p>
+    <div class="foot">AYT ATM 2.0 · generated from <code>docs/TUTORIAL.md</code> by <code>tools/build_tutorial_html.py</code>.
+    Trading involves risk. Past performance and paper results are not indicative of future results.</div>
+  </main>
+</div>
+<button class="top" title="Back to top">↑</button>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var filter = document.getElementById('tocfilter');
+  if (filter) {
+    filter.addEventListener('input', function(){
+      var q = this.value.trim().toLowerCase();
+      links.forEach(function(a){
+        var li = a.parentElement;
+        var match = !q || a.textContent.toLowerCase().indexOf(q) >= 0;
+        li.style.display = match ? '' : 'none';
+      });
+    });
+  }
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.main h1, .main h2'));
+  var byId = {};
+  links.forEach(function(a){ byId[decodeURIComponent(a.hash.slice(1))] = a; });
+  function spy(){
+    var best = null, bestTop = -1e9;
+    heads.forEach(function(h){
+      var t = h.getBoundingClientRect().top;
+      if (t < 140 && t > bestTop) { bestTop = t; best = h; }
+    });
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (best && byId[best.id]) {
+      byId[best.id].classList.add('active');
+      var box = document.querySelector('.side');
+      var a = byId[best.id];
+      if (a && box) {
+        var r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (r.top < b.top + 40 || r.bottom > b.bottom - 40) a.scrollIntoView({block:'center'});
+      }
+    }
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+  var btn = document.querySelector('.top');
+  if (btn) btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+});
+</script>
+</body>
+</html>
