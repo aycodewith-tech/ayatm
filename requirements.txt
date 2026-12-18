@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# AYT ATM — runtime dependencies
+# ─────────────────────────────────────────────────────────────────────────────
+# The entire application (server, agents, Agent O, indicators, backtester,
+# dashboard) is pure Python STANDARD LIBRARY — Python 3.9+.
+#
+# Nothing is required to run it. The lines below are OPTIONAL extras.
+#
+#   pywebview     → `python3 AYT_ATM.py --webview` opens a native desktop window
+#                   instead of the default browser tab. Development only.
+#   metatrader-mcp-server → only needed on Windows/Linux where MT5 is native:
+#                   `pip install metatrader-mcp-server` gives the MCP stdio
+#                   server that AYT ATM speaks to (macOS uses the Wine launcher
+#                   at ~/.aria/mcp/metatrader-mcp/run-metatrader-mcp.sh).
+#   pytest        → only for the test suite in tests/.
+#
+# pywebview>=4.0
+# metatrader-mcp-server>=0.5.1
+# pytest>=7.0
